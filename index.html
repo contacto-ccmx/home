@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club de Nutrición Herbalife | Bienestar y Energía</title>
+
+  <!-- Metadatos Open Graph / Miniatura al compartir -->
+  <meta property="og:title" content="Club de Nutrición Herbalife">
+  <meta property="og:description" content="Transforma tu bienestar diario con nutrición balanceada, batidos deliciosos y acompañamiento personalizado.">
+  <meta property="og:image" content="https://i.imgur.com/ocDPJDr.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://i.imgur.com/ocDPJDr.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1b7a3d;
+      --primary-dark: #13592c;
+      --primary-light: #e8f5e9;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --bg-light: #f8faf9;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      color: var(--text-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--primary); color: var(--white); }
+    .hidden { display: none !important; }
+
+    /* Hero / Banner Horizontal */
+    .hero-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .hero-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 240px;
+      max-height: 540px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media-box img,
+    .hero-media-box video,
+    .hero-media-box iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .about-features { display: grid; gap: 1rem; }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: var(--bg-light);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .feature-item i {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Carruseles */
+    .carousel-container { position: relative; display: flex; align-items: center; }
+
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 0.75rem 0.25rem 1.25rem;
+      width: 100%;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-card {
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 230px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--white);
+    }
+
+    .card-media.cover img { object-fit: cover; }
+    .card-media video, .card-media iframe { width: 100%; height: 100%; border: none; object-fit: cover; }
+
+    .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; flex-grow: 1; }
+    .card-price { font-size: 1.15rem; font-weight: 700; color: var(--primary); padding-top: 0.5rem; border-top: 1px solid var(--border); }
+
+    .carousel-btn {
+      position: absolute;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .carousel-btn:hover { background: var(--primary); color: var(--white); }
+    .carousel-btn.prev { left: -14px; }
+    .carousel-btn.next { right: -14px; }
+
+    /* Formulario */
+    .form-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--primary);
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 0.4rem; font-size: 0.92rem; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+
+    .alert { padding: 0.9rem 1rem; border-radius: 10px; margin-top: 1rem; font-size: 0.9rem; font-weight: 500; }
+    .alert-success { background: #dcfce7; color: #166534; }
+    .alert-error { background: #fee2e2; color: #991b1b; }
+
+    /* Panel Admin */
+    .admin-section { max-width: 1140px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+
+    .vigencia-banner {
+      background: linear-gradient(135deg, #1b7a3d, #2e9e53);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .vigencia-banner h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .vigencia-date {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .vigencia-banner a { color: #fef08a; font-weight: 600; text-decoration: underline; }
+
+    .table-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .table-toolbar {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.95rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-light); font-weight: 600; color: var(--primary-dark); }
+    tr:hover td { background: #f8fafc; }
+
+    .wa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+    }
+
+    .privacy-link {
+      color: #86efac;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      display: inline-block;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .loader-text { text-align: center; padding: 2rem; color: var(--text-muted); width: 100%; }
+
+    @media (max-width: 640px) {
+      .hero-media-box { aspect-ratio: 16 / 9; }
+      .carousel-card { flex: 0 0 85%; }
+      .carousel-btn { display: none; }
+      .about-card, .form-box { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand" onclick="mostrarVista('inicio'); return false;">
+      <i class="fa-solid fa-leaf"></i>
+      <span>Club de Nutrición</span>
+    </a>
+
+    <div class="nav-actions">
+      <button id="tab-inicio" class="tab-btn active hidden" onclick="mostrarVista('inicio')">
+        <i class="fa-solid fa-house"></i> Inicio
+      </button>
+      <button id="tab-registros" class="tab-btn hidden" onclick="mostrarVista('registros')">
+        <i class="fa-solid fa-table-list"></i> Registros
+      </button>
+      <button id="btn-login" class="btn-outline" onclick="abrirModal('modal-login')">
+        <i class="fa-solid fa-user-lock"></i> Iniciar Sesión
+      </button>
+      <button id="btn-logout" class="btn-outline hidden" onclick="cerrarSesion()">
+        <i class="fa-solid fa-right-from-bracket"></i> Salir
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VISTA PRINCIPAL ==================== -->
+  <main id="vista-inicio">
+    <div class="hero-wrapper">
+      <div id="hero-media" class="hero-media-box">
+        <img src="https://i.imgur.com/ocDPJDr.jpg" alt="Banner de Bienvenida Club de Nutrición">
+      </div>
+    </div>
+
+    <section id="nosotros">
+      <div class="about-card">
+        <div class="about-text">
+          <h1 id="titulo-bienvenida">Tu espacio de bienestar y nutrición diaria</h1>
+          <p id="desc-bienvenida">
+            En nuestro Club de Nutrición Herbalife te acompañamos a alcanzar tus metas de bienestar con opciones deliciosas, prácticas y equilibradas. Disfruta un ambiente cálido, asesoría personalizada y una comunidad que te motiva todos los días.
+          </p>
+          <div style="margin-top: 1.5rem;">
+            <a href="#contacto" class="btn-primary" style="text-decoration: none;">
+              <i class="fa-brands fa-whatsapp"></i> Quiero más información
+            </a>
+          </div>
+        </div>
+        <div class="about-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-blender"></i>
+            <div>
+              <strong>Nutrición Balanceada</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Batidos, té concentrado y aloe preparados al momento con ingredientes de calidad.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <div>
+              <strong>Seguimiento Personalizado</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Te orientamos según tus objetivos de energía, control de peso y hábitos saludables.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <strong>Comunidad Activa</strong>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Un lugar cercano donde compartir avances, motivación y estilo de vida activo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="section-header">
+        <h2>Nuestros Productos</h2>
+        <p>Conoce las opciones favoritas de nuestro club para complementar tu nutrición diaria.</p>
+      </div>
+      <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="moverCarrusel('track-productos', -340)" aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div id="track-productos" class="carousel-track">
+          <div class="loader-text"><i class="fa-solid fa-spinner fa-spin"></i> Cargando productos...</div>
+        </div>
+        <button class="carousel-btn next" onclick="moverCarrusel('track-productos', 340)" aria-label="Siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="section-header">
+        <h2>¡Agenda tu visita o pide información!</h2>
+        <p>Déjanos tus datos y nos pondremos en contacto contigo por WhatsApp a la brevedad.</p>
+      </div>
+      <div class="form-box">
+        <form id="form-clientes" onsubmit="enviarFormulario(event)">
+          <div class="form-group">
+            <label for="inp-nombre">Nombre completo *</label>
+            <input type="text" id="inp-nombre" placeholder="Ej. María González" required>
+          </div>
+          <div class="form-group">
+            <label for="inp-whatsapp">WhatsApp (10 dígitos) *</label>
+            <input type="tel" id="inp-whatsapp" placeholder="Ej. 8116274145" required>
+          </div>
+          <div class="form-group">
+            <label for="inp-comentario">Comentarios o meta de bienestar</label>
+            <textarea id="inp-comentario" rows="3" placeholder="Cuéntanos qué producto te interesa o qué horario prefieres..."></textarea>
+          </div>
+          <button type="submit" id="btn-enviar" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem;">
+            <i class="fa-solid fa-paper-plane"></i> Enviar mis datos
+          </button>
+          <div id="form-alerta" class="alert hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="testimonios">
+      <div class="section-header">
+        <h2>Testimonios y Comunidad</h2>
+        <p>Historias reales y personas que forman parte de nuestro Club de Nutrición.</p>
+      </div>
+      <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="moverCarrusel('track-testimonios', -340)" aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div id="track-testimonios" class="carousel-track">
+          <div class="loader-text"><i class="fa-solid fa-spinner fa-spin"></i> Cargando testimonios...</div>
+        </div>
+        <button class="carousel-btn next" onclick="moverCarrusel('track-testimonios', 340)" aria-label="Siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PESTAÑA SECUNDARIA (SOLO CON SESIÓN) ==================== -->
+  <section id="vista-registros" class="admin-section hidden">
+    <div class="vigencia-banner">
+      <h3>Hola, <span id="admin-nombre"></span></h3>
+      <div class="vigencia-date">
+        <i class="fa-regular fa-calendar-check"></i> Vigencia de tu página web antes del siguiente pago: <span id="admin-vigencia"></span>
+      </div>
+      <p style="font-size: 0.92rem;">
+        Para gestionar tu próximo pago o ajustes en la página envía mensaje vía WhatsApp al
+        <a href="https://wa.me/527772713340" target="_blank">7772713340</a>
+        o al correo
+        <a href="mailto:contacto.clic.choice@gmail.com">contacto.clic.choice@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div>
+          <h2 style="font-size:1.25rem; color:var(--primary-dark);">Registros del Formulario</h2>
+          <small style="color:var(--text-muted);">Mostrando los registros más recientes primero</small>
+        </div>
+        <button class="btn-outline" onclick="recargarRegistros()">
+          <i class="fa-solid fa-rotate"></i> Actualizar lista
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha de Registro</th>
+              <th>Nombre</th>
+              <th>WhatsApp</th>
+              <th>Comentario</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-registros-body">
+            <tr><td colspan="4" style="text-align:center;">Sin registros aún.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Club de Nutrición Herbalife</strong> — Distribuidor Independiente</p>
+    <p style="font-size:0.8rem; opacity:0.75; margin-top:0.35rem;">
+      Los productos Herbalife Nutrition no tienen el propósito de diagnosticar, tratar, curar ni prevenir enfermedad alguna.
+    </p>
+    <button class="privacy-link" onclick="abrirModal('modal-privacidad')">
+      <i class="fa-solid fa-shield-halved"></i> Aviso de Privacidad
+    </button>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="modal-login" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="cerrarModal('modal-login')">&times;</button>
+      <h3 style="color:var(--primary-dark); margin-bottom:1rem;">
+        <i class="fa-solid fa-lock"></i> Acceso Administrador
+      </h3>
+      <form onsubmit="validarAcceso(event)">
+        <div class="form-group">
+          <label for="login-user">Usuario</label>
+          <input type="text" id="login-user" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="btn-login-submit" class="btn-primary" style="width:100%; justify-content:center;">
+          Ingresar
+        </button>
+        <div id="login-alerta" class="alert alert-error hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Aviso de Privacidad -->
+  <div id="modal-privacidad" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:600px;">
+      <button class="modal-close" onclick="cerrarModal('modal-privacidad')">&times;</button>
+      <h3 style="color:var(--primary-dark); margin-bottom:1rem;">Aviso de Privacidad</h3>
+      <div style="font-size:0.88rem; color:var(--text-muted); display:grid; gap:0.85rem;">
+        <p>
+          En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, este Club de Nutrición Independiente hace de su conocimiento que los datos personales recabados a través de este sitio web (Nombre, número de WhatsApp y comentarios) serán utilizados exclusivamente para:
+        </p>
+        <ul style="padding-left:1.25rem;">
+          <li>Atender sus solicitudes de información sobre productos y servicios del club.</li>
+          <li>Agendar visitas, asesorías de bienestar y seguimiento personalizado.</li>
+          <li>Enviar información relacionada con promociones o actividades del club vía WhatsApp.</li>
+        </ul>
+        <p>
+          Sus datos personales no serán vendidos, cedidos ni transferidos a terceros ajenos a la operación de contacto directo de este club. Usted puede ejercer en cualquier momento sus derechos ARCO solicitándolo directamente a través del mismo medio de contacto por el cual fue atendido.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
+    // =========================================================================
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzviFLCRikjsjgoN_r7imzMTFVQmjn1rq9AriBGVqjP4fmC1bBa33L35XHEXZleV7ei8w/exec';
+
+    let sesionActiva = false;
+
+    window.onload = async function() {
+      try {
+        const resp = await fetch(APPS_SCRIPT_URL + '?action=getMultimedia');
+        const data = await resp.json();
+        renderizarMultimedia(data);
+      } catch (err) {
+        console.error('Error cargando multimedia:', err);
+        document.getElementById('track-productos').innerHTML = '<div class="loader-text">No se pudieron cargar los productos.</div>';
+        document.getElementById('track-testimonios').innerHTML = '<div class="loader-text">No se pudieron cargar los testimonios.</div>';
+      }
+    };
+
+    /**
+     * Función auxiliar para enviar peticiones POST a Apps Script sin problemas de CORS.
+     */
+    async function postAppsScript(payload) {
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await resp.json();
+    }
+
+    function construirElementoMedia(url, altText, esBanner) {
+      if (!url) return '';
+      const cleanUrl = url.trim();
+
+      const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        const embedUrl = 'https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0';
+        return `<iframe src="${embedUrl}" title="${escaparHTML(altText)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+
+      let mediaUrl = cleanUrl;
+      if (mediaUrl.includes('github.com') && mediaUrl.includes('/blob/')) {
+        mediaUrl = mediaUrl.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+      }
+
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(mediaUrl)) {
+        const attrs = esBanner ? 'controls autoplay muted loop playsinline' : 'controls playsinline';
+        return `<video src="${mediaUrl}" ${attrs}></video>`;
+      }
+
+      return `<img src="${mediaUrl}" alt="${escaparHTML(altText)}" loading="lazy">`;
+    }
+
+    function renderizarMultimedia(data) {
+      const heroBox = document.getElementById('hero-media');
+      if (data.bienvenida && data.bienvenida.url) {
+        heroBox.innerHTML = construirElementoMedia(data.bienvenida.url, 'Bienvenida', true);
+      }
+      if (data.bienvenida && data.bienvenida.textoPrincipal) {
+        document.getElementById('titulo-bienvenida').textContent = data.bienvenida.textoPrincipal;
+      }
+      if (data.bienvenida && data.bienvenida.descripcion) {
+        document.getElementById('desc-bienvenida').textContent = data.bienvenida.descripcion;
+      }
+
+      const trackProd = document.getElementById('track-productos');
+      if (!data.productos || data.productos.length === 0) {
+        trackProd.innerHTML = '<div class="loader-text">Próximamente nuevos productos.</div>';
+      } else {
+        trackProd.innerHTML = data.productos.map(item => `
+          <article class="carousel-card">
+            <div class="card-media">${construirElementoMedia(item.url, item.textoPrincipal, false)}</div>
+            <div class="card-body">
+              <h3 class="card-title">${escaparHTML(item.textoPrincipal)}</h3>
+              <p class="card-desc">${escaparHTML(item.descripcion)}</p>
+              ${item.precio ? `<div class="card-price">${escaparHTML(item.precio)}</div>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const trackTest = document.getElementById('track-testimonios');
+      if (!data.testimonios || data.testimonios.length === 0) {
+        trackTest.innerHTML = '<div class="loader-text">Próximamente testimonios de nuestra comunidad.</div>';
+      } else {
+        trackTest.innerHTML = data.testimonios.map(item => `
+          <article class="carousel-card">
+            <div class="card-media cover">${construirElementoMedia(item.url, item.textoPrincipal, false)}</div>
+            <div class="card-body">
+              <h3 class="card-title">${escaparHTML(item.textoPrincipal)}</h3>
+              <p class="card-desc">"${escaparHTML(item.descripcion)}"</p>
+              ${item.precio ? `<div class="card-price">${escaparHTML(item.precio)}</div>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function moverCarrusel(idTrack, desplazamiento) {
+      document.getElementById(idTrack).scrollBy({ left: desplazamiento, behavior: 'smooth' });
+    }
+
+    async function enviarFormulario(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-enviar');
+      const alerta = document.getElementById('form-alerta');
+
+      const datos = {
+        nombre: document.getElementById('inp-nombre').value,
+        whatsapp: document.getElementById('inp-whatsapp').value,
+        comentario: document.getElementById('inp-comentario').value
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+      alerta.className = 'alert hidden';
+
+      try {
+        const res = await postAppsScript({ action: 'guardarRegistro', datos });
+        alerta.textContent = res.mensaje;
+        alerta.className = 'alert ' + (res.exito ? 'alert-success' : 'alert-error');
+        if (res.exito) document.getElementById('form-clientes').reset();
+      } catch (err) {
+        alerta.textContent = 'Ocurrió un error al enviar. Intenta de nuevo.';
+        alerta.className = 'alert alert-error';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar mis datos';
+      }
+    }
+
+    async function validarAcceso(e) {
+      e.preventDefault();
+      const usuario = document.getElementById('login-user').value;
+      const contrasena = document.getElementById('login-pass').value;
+      const btn = document.getElementById('btn-login-submit');
+      const alerta = document.getElementById('login-alerta');
+
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+      alerta.classList.add('hidden');
+
+      try {
+        const res = await postAppsScript({ action: 'iniciarSesion', usuario, contrasena });
+        if (res.exito) {
+          sesionActiva = true;
+          document.getElementById('admin-nombre').textContent = res.usuario.nombre;
+          document.getElementById('admin-vigencia').textContent = res.usuario.vigencia || 'No definida';
+          renderizarTablaRegistros(res.registros);
+
+          document.getElementById('tab-inicio').classList.remove('hidden');
+          document.getElementById('tab-registros').classList.remove('hidden');
+          document.getElementById('btn-logout').classList.remove('hidden');
+          document.getElementById('btn-login').classList.add('hidden');
+
+          cerrarModal('modal-login');
+          document.getElementById('login-user').value = '';
+          document.getElementById('login-pass').value = '';
+          mostrarVista('registros');
+        } else {
+          alerta.textContent = res.mensaje;
+          alerta.classList.remove('hidden');
+        }
+      } catch (err) {
+        alerta.textContent = 'Error de conexión con el servidor.';
+        alerta.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ingresar';
+      }
+    }
+
+    async function recargarRegistros() {
+      const tbody = document.getElementById('tabla-registros-body');
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Actualizando...</td></tr>';
+      try {
+        const res = await postAppsScript({ action: 'obtenerRegistros' });
+        renderizarTablaRegistros(res.registros || []);
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Error al actualizar.</td></tr>';
+      }
+    }
+
+    function renderizarTablaRegistros(registros) {
+      const tbody = document.getElementById('tabla-registros-body');
+      if (!registros || registros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No hay registros todavía.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = registros.map(r => {
+        const telLimpio = String(r.whatsapp).replace(/\D/g, '');
+        const waLink = telLimpio.length === 10 ? 'https://wa.me/52' + telLimpio : 'https://wa.me/' + telLimpio;
+        return `
+          <tr>
+            <td>${escaparHTML(r.fecha)}</td>
+            <td><strong>${escaparHTML(r.nombre)}</strong></td>
+            <td>
+              <a href="${waLink}" target="_blank" class="wa-badge">
+                <i class="fa-brands fa-whatsapp"></i> ${escaparHTML(r.whatsapp)}
+              </a>
+            </td>
+            <td>${escaparHTML(r.comentario)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function mostrarVista(vista) {
+      const vInicio = document.getElementById('vista-inicio');
+      const vReg = document.getElementById('vista-registros');
+      const tInicio = document.getElementById('tab-inicio');
+      const tReg = document.getElementById('tab-registros');
+
+      if (vista === 'registros' && sesionActiva) {
+        vInicio.classList.add('hidden');
+        vReg.classList.remove('hidden');
+        tInicio.classList.remove('active');
+        tReg.classList.add('active');
+      } else {
+        vReg.classList.add('hidden');
+        vInicio.classList.remove('hidden');
+        tReg.classList.remove('active');
+        tInicio.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarSesion() {
+      sesionActiva = false;
+      document.getElementById('tab-inicio').classList.add('hidden');
+      document.getElementById('tab-registros').classList.add('hidden');
+      document.getElementById('btn-logout').classList.add('hidden');
+      document.getElementById('btn-login').classList.remove('hidden');
+      mostrarVista('inicio');
+    }
+
+    function abrirModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function cerrarModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function escaparHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
