@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROF JUAN COS | Entrenador Preuniversitario</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat para el logotipo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            brand: ['Montserrat', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#03112b',
+            navyMid: '#071d42',
+            navyCard: '#0b2654',
+            electricBlue: '#0062e6',
+            brightCyan: '#00d4ff',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos de marca PROF JUAN COS y transiciones suaves */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .brand-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 0 #0062e6, 0 6px 14px rgba(0, 212, 255, 0.35);
+    }
+
+    html:not(.dark) .brand-logo-text {
+      text-shadow: 0 2px 0 #00d4ff, 0 4px 10px rgba(0, 98, 230, 0.25);
+    }
+
+    .bg-brand-dark {
+      background: radial-gradient(circle at top right, #0a2d6b 0%, #071d42 40%, #03112b 100%);
+    }
+
+    .bg-brand-light {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 50%, #f8fafc 100%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-brand-light dark:bg-brand-dark text-slate-800 dark:text-[#f8fafc] transition-colors duration-300 flex flex-col">
+
+  <!-- Encabezado principal -->
+  <header class="w-full border-b border-blue-200/70 dark:border-cyan-400/20 bg-white/85 dark:bg-[#03112b]/90 backdrop-blur-md sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Logotipo tipográfico y título -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#00d4ff] via-[#0062e6] to-[#03112b] p-[2px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full rounded-2xl bg-[#03112b] flex items-center justify-center">
+            <span class="font-brand font-black text-sm sm:text-base text-white tracking-tighter">JC</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="brand-logo-text font-black text-lg sm:text-xl leading-none text-[#0062e6] dark:text-white truncate">
+            PROF JUAN <span class="text-[#0099cc] dark:text-[#00d4ff]">COS</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-cyan-100/80 truncate mt-1">
+            Entrenador Preuniversitario: Planteamiento de Problemas
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles del encabezado -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2.5 rounded-xl border border-blue-200 dark:border-cyan-400/30 bg-blue-50/80 dark:bg-[#0b2654]/80 hover:bg-blue-100 dark:hover:bg-[#103575] text-slate-700 dark:text-cyan-200 transition-all focus:outline-none focus:ring-2 focus:ring-[#00d4ff]"
+          title="Alternar modo claro / oscuro"
+        >
+          <!-- Icono Sol (visible en modo oscuro) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.07 6.07-.7-.7M6.34 6.34l-.7-.7m12.73 0-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Icono Luna (visible en modo claro) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel superior de estadísticas en tiempo real -->
+    <div id="stats-bar" class="border-t border-blue-100 dark:border-cyan-400/15 bg-blue-50/60 dark:bg-[#071d42]/90">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs sm:text-sm">
+          <!-- Progreso -->
+          <div class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-100">
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0062e6]/15 dark:bg-[#00d4ff]/15 text-[#0062e6] dark:text-[#00d4ff] font-bold">
+              Pregunta <span id="stat-current" class="mx-1">1</span> de <span id="stat-total" class="ml-1">100</span>
+            </span>
+          </div>
+
+          <!-- Contadores -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Buenas:</span>
+              <span id="stat-correct" class="font-bold">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>Malas:</span>
+              <span id="stat-wrong" class="font-bold">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0062e6]/15 border border-[#0062e6]/30 dark:border-cyan-400/30 text-[#0062e6] dark:text-[#00d4ff] font-semibold">
+              <span>Precisión:</span>
+              <span id="stat-accuracy" class="font-bold">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-[#03112b] rounded-full overflow-hidden mt-2.5">
+          <div
+            id="progress-fill"
+            class="h-full bg-gradient-to-r from-[#0062e6] to-[#00d4ff] rounded-full transition-all duration-300"
+            style="width: 1%;"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Vista del Entrenador (Pregunta activa) -->
+    <section id="quiz-view" class="space-y-5 fade-in">
+      <!-- Tarjeta del problema -->
+      <div class="rounded-3xl bg-white/95 dark:bg-[#0b2654]/90 border border-blue-200/80 dark:border-cyan-400/25 shadow-xl shadow-blue-950/10 dark:shadow-black/40 p-5 sm:p-8 backdrop-blur-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0062e6] dark:text-[#00d4ff]">
+            <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse"></span>
+            Planteamiento y Resolución
+          </span>
+          <span id="question-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#071d42] text-slate-500 dark:text-cyan-200/80 border border-slate-200 dark:border-cyan-400/20">
+            Modo Aleatorio Total
+          </span>
+        </div>
+
+        <!-- Enunciado -->
+        <h1 id="question-text" class="text-lg sm:text-xl md:text-2xl font-semibold leading-relaxed text-slate-900 dark:text-[#f8fafc] mb-6">
+          Cargando problema...
+        </h1>
+
+        <!-- Opciones de respuesta -->
+        <div id="options-container" class="grid grid-cols-1 gap-3">
+          <!-- Se generan dinámicamente -->
+        </div>
+
+        <!-- Recuadro de Planteamiento y Solución (oculto hasta responder) -->
+        <div id="explanation-box" class="hidden mt-6 rounded-2xl border border-blue-200 dark:border-cyan-400/30 bg-blue-50/80 dark:bg-[#071d42]/90 p-4 sm:p-5 fade-in">
+          <div class="flex items-center gap-2 mb-2">
+            <span id="feedback-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <h2 class="text-sm sm:text-base font-bold text-[#0062e6] dark:text-[#00d4ff]">
+              Planteamiento y Solución
+            </h2>
+          </div>
+          <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200"></p>
+        </div>
+
+        <!-- Acciones inferiores -->
+        <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-cyan-400/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            id="btn-finish"
+            type="button"
+            class="px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-cyan-400/30 text-slate-700 dark:text-cyan-100 hover:bg-slate-100 dark:hover:bg-[#071d42] transition-all"
+          >
+            Finalizar y ver resumen
+          </button>
+
+          <button
+            id="btn-next"
+            type="button"
+            disabled
+            class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-[#0062e6] to-[#00b4d8] hover:from-[#0052c4] hover:to-[#009ec2] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
+          >
+            <span id="btn-next-label">Siguiente problema</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista de Resumen Final -->
+    <section id="summary-view" class="hidden fade-in">
+      <div class="rounded-3xl bg-white/95 dark:bg-[#0b2654]/95 border border-blue-200 dark:border-cyan-400/30 shadow-2xl p-6 sm:p-10 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0062e6] to-[#00d4ff] flex items-center justify-center text-white shadow-lg shadow-cyan-500/30 mb-4">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+          Resumen del Entrenamiento
+        </h2>
+        <p id="summary-message" class="text-sm sm:text-base text-slate-600 dark:text-cyan-100/80 max-w-xl mx-auto mb-8">
+          Excelente práctica con el entrenador de PROF JUAN COS.
+        </p>
+
+        <!-- Tarjetas de métricas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#071d42] border border-slate-200 dark:border-cyan-400/20 p-4">
+            <div class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Respondidas</div>
+            <div id="sum-answered" class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-4">
+            <div class="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">Buenas</div>
+            <div id="sum-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 p-4">
+            <div class="text-xs font-semibold uppercase text-rose-700 dark:text-rose-300">Malas</div>
+            <div id="sum-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-blue-50 dark:bg-[#0062e6]/20 border border-blue-200 dark:border-cyan-400/30 p-4">
+            <div class="text-xs font-semibold uppercase text-[#0062e6] dark:text-[#00d4ff]">Acierto</div>
+            <div id="sum-accuracy" class="text-2xl sm:text-3xl font-extrabold text-[#0062e6] dark:text-[#00d4ff] mt-1">0%</div>
+          </div>
+        </div>
+
+        <button
+          id="btn-restart"
+          type="button"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-[#0062e6] to-[#00d4ff] hover:from-[#0052c4] hover:to-[#00b8e6] shadow-lg shadow-cyan-500/25 transition-all"
+        >
+          Nuevo intento aleatorio
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="w-full py-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-blue-200/50 dark:border-cyan-400/10">
+    © PROF JUAN COS · Entrenador Preuniversitario de Matemáticas · 100 problemas aleatorios
+  </footer>
+
+  <script>
+    /* =========================================================================
+       BANCO DE 100 EJERCICIOS REALES Y VERIFICADOS (3° DE BACHILLERATO)
+       - 40 Básicos (IDs 1 al 40)
+       - 40 Intermedios (IDs 41 al 80)
+       - 20 Avanzados (IDs 81 al 100)
+       Todos se mezclan completamente al azar sin filtros de dificultad.
+       ========================================================================= */
+    const BANK = [
+      // ==================== NIVEL BÁSICO (1 - 40) ====================
+      {
+        enunciado: "El triple de un número aumentado en 14 es igual a 59. ¿Cuál es ese número?",
+        opciones: ["15", "18", "24", "13"],
+        correcta: 0,
+        explicacion: "Planteamiento: 3x + 14 = 59. Restamos 14: 3x = 45. Dividimos entre 3: x = 45 ÷ 3 = 15."
+      },
+      {
+        enunciado: "La suma de tres números enteros consecutivos es 84. ¿Cuál es el número mayor?",
+        opciones: ["29", "28", "27", "30"],
+        correcta: 0,
+        explicacion: "Planteamiento: x + (x + 1) + (x + 2) = 84 → 3x + 3 = 84 → 3x = 81 → x = 27. El mayor es x + 2 = 29."
+      },
+      {
+        enunciado: "Un estudiante gastó $180 en un libro y le quedaron $270. Si esa cantidad inicial representaba todo su ahorro, ¿qué porcentaje de su ahorro gastó?",
+        opciones: ["40%", "35%", "45%", "60%"],
+        correcta: 0,
+        explicacion: "Ahorro total: 180 + 270 = $450. Porcentaje gastado: (180 ÷ 450) × 100 = 0.4 × 100 = 40%."
+      },
+      {
+        enunciado: "Una laptop cuesta $12,500, pero tiene un descuento del 18% por temporada escolar. ¿Cuánto se pagará finalmente?",
+        opciones: ["$10,250", "$10,500", "$9,750", "$10,750"],
+        correcta: 0,
+        explicacion: "Descuento: 12,500 × 0.18 = $2,250. Precio final: 12,500 − 2,250 = $10,250."
+      },
+      {
+        enunciado: "Si 5 cuadernos iguales cuestan $185, ¿cuánto costarán 12 cuadernos del mismo tipo?",
+        opciones: ["$444", "$420", "$456", "$396"],
+        correcta: 0,
+        explicacion: "Precio unitario: 185 ÷ 5 = $37. Para 12 cuadernos: 37 × 12 = $444."
+      },
+      {
+        enunciado: "Una cuadrilla de 6 obreros pinta una barda en 12 horas. Trabajando al mismo ritmo, ¿en cuántas horas la pintarían 9 obreros?",
+        opciones: ["8 horas", "18 horas", "9 horas", "6 horas"],
+        correcta: 0,
+        explicacion: "Proporción inversa: 6 × 12 = 9 × t → 72 = 9t → t = 72 ÷ 9 = 8 horas."
+      },
+      {
+        enunciado: "Un atleta corre una pista de 3.45 kilómetros. ¿A cuántos metros equivale esa distancia?",
+        opciones: ["3,450 m", "345 m", "34,500 m", "3,045 m"],
+        correcta: 0,
+        explicacion: "Como 1 km = 1,000 m, multiplicamos: 3.45 × 1,000 = 3,450 m."
+      },
+      {
+        enunciado: "Una tabla mide 240 centímetros de largo. ¿Cuál es su longitud expresada en metros?",
+        opciones: ["2.4 m", "24 m", "0.24 m", "2.04 m"],
+        correcta: 0,
+        explicacion: "Como 1 m = 100 cm, dividimos: 240 ÷ 100 = 2.4 m."
+      },
+      {
+        enunciado: "Un paquete de harina pesa 2.75 kg. ¿Cuántos gramos contiene?",
+        opciones: ["2,750 g", "275 g", "27,500 g", "2,075 g"],
+        correcta: 0,
+        explicacion: "Como 1 kg = 1,000 g, multiplicamos: 2.75 × 1,000 = 2,750 g."
+      },
+      {
+        enunciado: "Una botella tiene una capacidad de 1,850 mililitros. ¿A cuántos litros equivale?",
+        opciones: ["1.85 L", "18.5 L", "0.185 L", "1.085 L"],
+        correcta: 0,
+        explicacion: "Como 1 L = 1,000 mL, dividimos: 1,850 ÷ 1,000 = 1.85 L."
+      },
+      {
+        enunciado: "Una película dura 2 horas y 25 minutos. ¿Cuántos minutos dura en total?",
+        opciones: ["145 minutos", "125 minutos", "155 minutos", "135 minutos"],
+        correcta: 0,
+        explicacion: "2 horas = 2 × 60 = 120 min. Sumamos los 25 min: 120 + 25 = 145 minutos."
+      },
+      {
+        enunciado: "¿Cuántos segundos hay en 3.5 minutos?",
+        opciones: ["210 s", "180 s", "230 s", "195 s"],
+        correcta: 0,
+        explicacion: "Como 1 min = 60 s, multiplicamos: 3.5 × 60 = 210 s."
+      },
+      {
+        enunciado: "La temperatura de un laboratorio es de 25 °C. ¿Cuál es esa temperatura en grados Fahrenheit (°F)? Usa °F = (9/5)°C + 32.",
+        opciones: ["77 °F", "68 °F", "82 °F", "72 °F"],
+        correcta: 0,
+        explicacion: "Sustituimos: °F = (9/5)(25) + 32 = 45 + 32 = 77 °F."
+      },
+      {
+        enunciado: "Un termómetro científico marca 30 °C. ¿A cuántos Kelvin (K) equivale aproximadamente? Usa K = °C + 273.15.",
+        opciones: ["303.15 K", "243.15 K", "313.15 K", "293.15 K"],
+        correcta: 0,
+        explicacion: "Sustituimos: K = 30 + 273.15 = 303.15 K."
+      },
+      {
+        enunciado: "Un automóvil viaja a velocidad constante y recorre 280 km en 3.5 horas. ¿Cuál es su velocidad?",
+        opciones: ["80 km/h", "75 km/h", "85 km/h", "90 km/h"],
+        correcta: 0,
+        explicacion: "Usamos v = d ÷ t: v = 280 ÷ 3.5 = 80 km/h."
+      },
+      {
+        enunciado: "Un ciclista mantiene una velocidad constante de 24 km/h durante 2.5 horas. ¿Qué distancia recorre?",
+        opciones: ["60 km", "54 km", "64 km", "48 km"],
+        correcta: 0,
+        explicacion: "Usamos d = v × t: d = 24 × 2.5 = 60 km."
+      },
+      {
+        enunciado: "Un tren se desplaza a 90 km/h de forma constante. ¿Cuánto tiempo tardará en recorrer 315 km?",
+        opciones: ["3.5 horas", "3.2 horas", "4 horas", "2.8 horas"],
+        correcta: 0,
+        explicacion: "Usamos t = d ÷ v: t = 315 ÷ 90 = 3.5 horas."
+      },
+      {
+        enunciado: "La edad de Ana es el doble de la de Luis. Si la suma de sus edades es 39 años, ¿cuántos años tiene Ana?",
+        opciones: ["26 años", "13 años", "24 años", "28 años"],
+        correcta: 0,
+        explicacion: "Luis = x, Ana = 2x. Ecuación: x + 2x = 39 → 3x = 39 → x = 13. Ana tiene 2(13) = 26 años."
+      },
+      {
+        enunciado: "El perímetro de un rectángulo es de 54 cm. Si el largo mide 5 cm más que el ancho, ¿cuánto mide el ancho?",
+        opciones: ["11 cm", "16 cm", "12 cm", "9 cm"],
+        correcta: 0,
+        explicacion: "Ancho = x, largo = x + 5. Perímetro: 2(x + x + 5) = 54 → 2x + 5 = 27 → 2x = 22 → x = 11 cm."
+      },
+      {
+        enunciado: "Un artículo costaba $800 y subió a $920. ¿Cuál fue el porcentaje de aumento?",
+        opciones: ["15%", "12%", "18%", "20%"],
+        correcta: 0,
+        explicacion: "Aumento: 920 − 800 = $120. Porcentaje: (120 ÷ 800) × 100 = 15%."
+      },
+      {
+        enunciado: "Si a la mitad de un número se le resta 9, el resultado es 16. ¿Cuál es el número?",
+        opciones: ["50", "32", "44", "25"],
+        correcta: 0,
+        explicacion: "Planteamiento: x/2 − 9 = 16 → x/2 = 25 → x = 50."
+      },
+      {
+        enunciado: "Un tanque de agua tiene 450 litros y se consume el 30% en un día. ¿Cuántos litros quedan en el tanque?",
+        opciones: ["315 L", "135 L", "325 L", "300 L"],
+        correcta: 0,
+        explicacion: "Consumo: 450 × 0.30 = 135 L. Quedan: 450 − 135 = 315 L."
+      },
+      {
+        enunciado: "Para preparar una mezcla se usan 3 partes de cemento por cada 5 partes de arena. Si se emplean 20 sacos de arena, ¿cuántos sacos de cemento se necesitan?",
+        opciones: ["12 sacos", "15 sacos", "10 sacos", "16 sacos"],
+        correcta: 0,
+        explicacion: "Proporción directa: 3/5 = x/20 → x = (3 × 20) ÷ 5 = 12 sacos."
+      },
+      {
+        enunciado: "Un grifo llena un tinaco en 6 horas. Si se abren 3 grifos iguales al mismo tiempo, ¿en cuántas horas se llenará el tinaco?",
+        opciones: ["2 horas", "3 horas", "1.5 horas", "18 horas"],
+        correcta: 0,
+        explicacion: "Proporción inversa: 1 × 6 = 3 × t → t = 6 ÷ 3 = 2 horas."
+      },
+      {
+        enunciado: "Un corredor avanza a 6 m/s constantes durante 45 segundos. ¿Qué distancia recorre?",
+        opciones: ["270 m", "240 m", "300 m", "210 m"],
+        correcta: 0,
+        explicacion: "Usamos d = v × t: d = 6 × 45 = 270 m."
+      },
+      {
+        enunciado: "En una tienda, después de aplicar un descuento del 20%, una chamarra cuesta $640. ¿Cuál era su precio original?",
+        opciones: ["$800", "$768", "$780", "$820"],
+        correcta: 0,
+        explicacion: "Si tiene 20% de descuento, se paga el 80%: 0.80x = 640 → x = 640 ÷ 0.80 = $800."
+      },
+      {
+        enunciado: "Cuatro veces la edad de Diego menos 7 años equivale a 49 años. ¿Qué edad tiene Diego?",
+        opciones: ["14 años", "12 años", "16 años", "10.5 años"],
+        correcta: 0,
+        explicacion: "Planteamiento: 4x − 7 = 49 → 4x = 56 → x = 14 años."
+      },
+      {
+        enunciado: "Un terreno rectangular tiene 18 metros de frente y 25 metros de fondo. ¿Cuál es su área en metros cuadrados?",
+        opciones: ["450 m²", "420 m²", "86 m²", "475 m²"],
+        correcta: 0,
+        explicacion: "Área = base × altura = 18 × 25 = 450 m²."
+      },
+      {
+        enunciado: "Una cuerda de 4.2 metros se corta en trozos de 30 centímetros cada uno. ¿Cuántos trozos se obtienen?",
+        opciones: ["14 trozos", "12 trozos", "16 trozos", "140 trozos"],
+        correcta: 0,
+        explicacion: "Convertimos 4.2 m a cm: 4.2 × 100 = 420 cm. Dividimos: 420 ÷ 30 = 14 trozos."
+      },
+      {
+        enunciado: "Un frasco contiene 750 gramos de café. ¿Cuántos frascos completos se necesitan para juntar exactamente 6 kilogramos?",
+        opciones: ["8 frascos", "6 frascos", "9 frascos", "10 frascos"],
+        correcta: 0,
+        explicacion: "6 kg = 6,000 g. Dividimos: 6,000 ÷ 750 = 8 frascos."
+      },
+      {
+        enunciado: "Un autobús recorre 150 km en 2 horas. Si mantiene la misma velocidad, ¿cuántos kilómetros recorrerá en 5 horas?",
+        opciones: ["375 km", "350 km", "400 km", "325 km"],
+        correcta: 0,
+        explicacion: "Velocidad: 150 ÷ 2 = 75 km/h. En 5 horas: 75 × 5 = 375 km."
+      },
+      {
+        enunciado: "En un salón de 40 estudiantes, el 65% aprobó el examen de física. ¿Cuántos estudiantes reprobaron?",
+        opciones: ["14 estudiantes", "26 estudiantes", "16 estudiantes", "12 estudiantes"],
+        correcta: 0,
+        explicacion: "Reprobó el 35% (100% − 65%). Calculamos: 40 × 0.35 = 14 estudiantes."
+      },
+      {
+        enunciado: "La suma de dos números es 62 y su diferencia es 14. ¿Cuál es el número mayor?",
+        opciones: ["38", "24", "40", "36"],
+        correcta: 0,
+        explicacion: "x + y = 62 y x − y = 14. Sumamos ambas: 2x = 76 → x = 38."
+      },
+      {
+        enunciado: "Un dron vuela a velocidad constante de 12 m/s. ¿Cuánto tiempo tarda en recorrer 300 metros?",
+        opciones: ["25 s", "20 s", "30 s", "36 s"],
+        correcta: 0,
+        explicacion: "Usamos t = d ÷ v: t = 300 ÷ 12 = 25 segundos."
+      },
+      {
+        enunciado: "Un refresco de 2.5 litros se sirve en vasos de 250 mL. ¿Cuántos vasos llenos se pueden servir?",
+        opciones: ["10 vasos", "8 vasos", "12 vasos", "100 vasos"],
+        correcta: 0,
+        explicacion: "2.5 L = 2,500 mL. Dividimos: 2,500 ÷ 250 = 10 vasos."
+      },
+      {
+        enunciado: "Si 8 máquinas producen 240 piezas en un turno, ¿cuántas piezas producirán 15 máquinas iguales en el mismo tiempo?",
+        opciones: ["450 piezas", "420 piezas", "480 piezas", "360 piezas"],
+        correcta: 0,
+        explicacion: "Cada máquina produce 240 ÷ 8 = 30 piezas. Con 15 máquinas: 15 × 30 = 450 piezas."
+      },
+      {
+        enunciado: "Un viaje en carretera dura 1.75 horas. ¿Cuántos minutos equivale esa duración?",
+        opciones: ["105 minutos", "115 minutos", "95 minutos", "175 minutos"],
+        correcta: 0,
+        explicacion: "Multiplicamos por 60: 1.75 × 60 = 105 minutos."
+      },
+      {
+        enunciado: "La temperatura exterior bajó a −10 °C. ¿Cuánto marca en grados Fahrenheit (°F)? Usa °F = (9/5)°C + 32.",
+        opciones: ["14 °F", "50 °F", "22 °F", "−14 °F"],
+        correcta: 0,
+        explicacion: "°F = (9/5)(−10) + 32 = −18 + 32 = 14 °F."
+      },
+      {
+        enunciado: "Si compro 3 boletos de cine y pago con un billete de $500, me devuelven $245. ¿Cuánto cuesta cada boleto?",
+        opciones: ["$85", "$95", "$75", "$80"],
+        correcta: 0,
+        explicacion: "Gasto total: 500 − 245 = $255. Cada boleto: 255 ÷ 3 = $85."
+      },
+      {
+        enunciado: "Un automóvil consume 1 litro de gasolina cada 14 km. ¿Cuántos litros necesitará para recorrer 350 km?",
+        opciones: ["25 litros", "24 litros", "28 litros", "22 litros"],
+        correcta: 0,
+        explicacion: "Dividimos distancia entre rendimiento: 350 ÷ 14 = 25 litros."
+      },
+
+      // ==================== NIVEL INTERMEDIO (41 - 80) ====================
+      {
+        enunciado: "En una papelería, 2 libretas y 3 plumas cuestan $115, mientras que 4 libretas y 1 pluma cuestan $155. ¿Cuánto cuesta una libreta?",
+        opciones: ["$35", "$15", "$40", "$30"],
+        correcta: 0,
+        explicacion: "Sistema: 2L + 3P = 115 y 4L + P = 155 → P = 155 − 4L. Sustituimos: 2L + 3(155 − 4L) = 115 → −10L = −350 → L = $35."
+      },
+      {
+        enunciado: "Para un concierto se vendieron 200 boletos entre zona general ($150) y zona VIP ($300), recaudando $42,000. ¿Cuántos boletos VIP se vendieron?",
+        opciones: ["80 boletos", "120 boletos", "60 boletos", "90 boletos"],
+        correcta: 0,
+        explicacion: "G + V = 200 y 150G + 300V = 42,000. Sustituimos G = 200 − V: 150(200 − V) + 300V = 42,000 → 150V = 12,000 → V = 80."
+      },
+      {
+        enunciado: "Hace 4 años, la edad de Carlos era el triple de la edad de su hermano. Hoy sus edades suman 48 años. ¿Cuál es la edad actual de Carlos?",
+        opciones: ["34 años", "14 años", "36 años", "32 años"],
+        correcta: 0,
+        explicacion: "C + H = 48 y C − 4 = 3(H − 4) → C = 3H − 8. Sustituimos: (3H − 8) + H = 48 → 4H = 56 → H = 14, así que C = 34 años."
+      },
+      {
+        enunciado: "Una alcancía tiene 35 monedas entre monedas de $5 y de $10, sumando $260 en total. ¿Cuántas monedas de $10 hay?",
+        opciones: ["17 monedas", "18 monedas", "15 monedas", "20 monedas"],
+        correcta: 0,
+        explicacion: "x + y = 35 y 5x + 10y = 260. Con x = 35 − y: 5(35 − y) + 10y = 260 → 175 + 5y = 260 → 5y = 85 → y = 17 monedas de $10."
+      },
+      {
+        enunciado: "Un comerciante mezcla café de $120/kg con café de $180/kg para obtener 30 kg de mezcla a $140/kg. ¿Cuántos kg usó del café de $180/kg?",
+        opciones: ["10 kg", "20 kg", "15 kg", "12 kg"],
+        correcta: 0,
+        explicacion: "x + y = 30 y 120x + 180y = 30(140) = 4,200. Sustituyendo x = 30 − y: 3,600 + 60y = 4,200 → 60y = 600 → y = 10 kg."
+      },
+      {
+        enunciado: "En un estacionamiento hay 42 vehículos entre autos (4 llantas) y motocicletas (2 llantas). Si se cuentan 136 llantas en total, ¿cuántos autos hay?",
+        opciones: ["26 autos", "16 autos", "24 autos", "28 autos"],
+        correcta: 0,
+        explicacion: "A + M = 42 y 4A + 2M = 136 → 2A + M = 68. Restamos la primera: A = 68 − 42 = 26 autos."
+      },
+      {
+        enunciado: "Convierte una velocidad de 108 km/h a metros por segundo (m/s).",
+        opciones: ["30 m/s", "25 m/s", "36 m/s", "28 m/s"],
+        correcta: 0,
+        explicacion: "Para pasar de km/h a m/s dividimos entre 3.6: 108 ÷ 3.6 = 30 m/s."
+      },
+      {
+        enunciado: "Un proyectil se mueve a 25 m/s. ¿Cuál es su velocidad expresada en km/h?",
+        opciones: ["90 km/h", "75 km/h", "100 km/h", "80 km/h"],
+        correcta: 0,
+        explicacion: "Para pasar de m/s a km/h multiplicamos por 3.6: 25 × 3.6 = 90 km/h."
+      },
+      {
+        enunciado: "Una bomba descarga agua a razón de 50 L/min. ¿A cuántos metros cúbicos por hora (m³/h) equivale este flujo? (1 m³ = 1,000 L).",
+        opciones: ["3 m³/h", "30 m³/h", "0.3 m³/h", "5 m³/h"],
+        correcta: 0,
+        explicacion: "En 1 hora (60 min) descarga 50 × 60 = 3,000 L. Dividiendo entre 1,000 L/m³ obtenemos 3 m³/h."
+      },
+      {
+        enunciado: "La densidad del aluminio es de 2.7 g/cm³. ¿Cuál es su densidad en kg/m³?",
+        opciones: ["2,700 kg/m³", "270 kg/m³", "27,000 kg/m³", "0.0027 kg/m³"],
+        correcta: 0,
+        explicacion: "Como 1 g/cm³ = 1,000 kg/m³, multiplicamos: 2.7 × 1,000 = 2,700 kg/m³."
+      },
+      {
+        enunciado: "Dos automóviles parten al mismo tiempo de ciudades separadas por 450 km, uno hacia el otro, a 70 km/h y 80 km/h respectivamente. ¿En cuánto tiempo se encontrarán?",
+        opciones: ["3 horas", "2.5 horas", "3.5 horas", "4 horas"],
+        correcta: 0,
+        explicacion: "En sentidos opuestos las velocidades se suman: v_rel = 70 + 80 = 150 km/h. Tiempo: t = 450 ÷ 150 = 3 horas."
+      },
+      {
+        enunciado: "Un camión sale a 60 km/h y 2 horas después un auto sale desde el mismo punto en la misma dirección a 90 km/h. ¿Cuántas horas tardará el auto en alcanzar al camión desde que el auto salió?",
+        opciones: ["4 horas", "3 horas", "6 horas", "2 horas"],
+        correcta: 0,
+        explicacion: "Ventaja del camión: 60 × 2 = 120 km. Velocidad relativa de alcance: 90 − 60 = 30 km/h. Tiempo: 120 ÷ 30 = 4 horas."
+      },
+      {
+        enunciado: "Un ciclista sube una cuesta de 12 km a 6 km/h y baja por el mismo camino a 12 km/h. ¿Cuál fue su velocidad promedio en todo el recorrido?",
+        opciones: ["8 km/h", "9 km/h", "8.5 km/h", "7.5 km/h"],
+        correcta: 0,
+        explicacion: "Tiempo subida: 12 ÷ 6 = 2 h. Tiempo bajada: 12 ÷ 12 = 1 h. Distancia total: 24 km; tiempo total: 3 h. v_prom = 24 ÷ 3 = 8 km/h."
+      },
+      {
+        enunciado: "El área de un terreno rectangular es de 96 m². Si su largo mide 4 metros más que su ancho, ¿cuánto mide el largo?",
+        opciones: ["12 m", "8 m", "16 m", "10 m"],
+        correcta: 0,
+        explicacion: "x(x + 4) = 96 → x² + 4x − 96 = 0 → (x + 12)(x − 8) = 0. Ancho x = 8 m; largo = 8 + 4 = 12 m."
+      },
+      {
+        enunciado: "El cuadrado de un número positivo disminuido en 5 veces el mismo número es igual a 36. ¿Cuál es el número?",
+        opciones: ["9", "4", "12", "8"],
+        correcta: 0,
+        explicacion: "x² − 5x = 36 → x² − 5x − 36 = 0 → (x − 9)(x + 4) = 0. Como es positivo, x = 9."
+      },
+      {
+        enunciado: "En un examen de 50 preguntas, cada acierto suma 4 puntos y cada error resta 1 punto. Si un alumno respondió todas y obtuvo 145 puntos, ¿cuántas preguntas acertó?",
+        opciones: ["39 aciertos", "41 aciertos", "36 aciertos", "38 aciertos"],
+        correcta: 0,
+        explicacion: "B + M = 50 y 4B − M = 145. Sumando ambas ecuaciones: 5B = 195 → B = 39 aciertos."
+      },
+      {
+        enunciado: "Un almacén tiene cajas chicas (3 kg) y grandes (7 kg). Si hay 25 cajas en total y pesan 131 kg, ¿cuántas cajas grandes hay?",
+        opciones: ["14 cajas", "11 cajas", "16 cajas", "12 cajas"],
+        correcta: 0,
+        explicacion: "C + G = 25 y 3C + 7G = 131. Con C = 25 − G: 75 − 3G + 7G = 131 → 4G = 56 → G = 14 cajas grandes."
+      },
+      {
+        enunciado: "Dos trenes salen al mismo tiempo de la misma estación en direcciones opuestas a 85 km/h y 65 km/h. ¿Qué distancia los separará al cabo de 4 horas?",
+        opciones: ["600 km", "560 km", "640 km", "520 km"],
+        correcta: 0,
+        explicacion: "Velocidad de separación: 85 + 65 = 150 km/h. Distancia en 4 h: 150 × 4 = 600 km."
+      },
+      {
+        enunciado: "Un corredor de maratón avanza a 14.4 km/h. ¿Cuál es su rapidez en m/s?",
+        opciones: ["4 m/s", "3.6 m/s", "4.5 m/s", "5 m/s"],
+        correcta: 0,
+        explicacion: "Dividimos entre 3.6: 14.4 ÷ 3.6 = 4 m/s."
+      },
+      {
+        enunciado: "Un triángulo tiene una altura que mide 3 cm menos que su base. Si su área es de 35 cm², ¿cuánto mide la base?",
+        opciones: ["10 cm", "7 cm", "12 cm", "14 cm"],
+        correcta: 0,
+        explicacion: "b(b − 3)/2 = 35 → b² − 3b − 70 = 0 → (b − 10)(b + 7) = 0. La base positiva es b = 10 cm."
+      },
+      {
+        enunciado: "La suma de las edades de un padre y su hijo es 56 años. Dentro de 8 años, la edad del padre será el doble de la del hijo. ¿Qué edad tiene el hijo actualmente?",
+        opciones: ["16 años", "40 años", "14 años", "18 años"],
+        correcta: 0,
+        explicacion: "P + H = 56 y P + 8 = 2(H + 8) → P = 2H + 8. Sustituimos: (2H + 8) + H = 56 → 3H = 48 → H = 16 años."
+      },
+      {
+        enunciado: "Un cine vende entradas de adulto a $90 y de niño a $55. En una función entraron 120 personas y se recaudaron $8,700. ¿Cuántos niños entraron?",
+        opciones: ["60 niños", "50 niños", "70 niños", "45 niños"],
+        correcta: 0,
+        explicacion: "A + N = 120 y 90A + 55N = 8,700. Con A = 120 − N: 10,800 − 35N = 8,700 → 35N = 2,100 → N = 60 niños."
+      },
+      {
+        enunciado: "Un auto viaja de la ciudad A a la B (180 km) a 60 km/h y regresa a 90 km/h. ¿Cuál es la velocidad promedio del viaje redondo?",
+        opciones: ["72 km/h", "75 km/h", "70 km/h", "78 km/h"],
+        correcta: 0,
+        explicacion: "Ida: 180 ÷ 60 = 3 h. Vuelta: 180 ÷ 90 = 2 h. Total: 360 km en 5 h → v_prom = 360 ÷ 5 = 72 km/h."
+      },
+      {
+        enunciado: "Un objeto cae con una rapidez de 15 m/s. ¿A cuántos km/h equivale?",
+        opciones: ["54 km/h", "45 km/h", "60 km/h", "48 km/h"],
+        correcta: 0,
+        explicacion: "Multiplicamos por 3.6: 15 × 3.6 = 54 km/h."
+      },
+      {
+        enunciado: "Una llave vierte 25 L/min en una cisterna. ¿Cuántos metros cúbicos (m³) habrá vertido en 2 horas?",
+        opciones: ["3 m³", "1.5 m³", "2.5 m³", "30 m³"],
+        correcta: 0,
+        explicacion: "2 horas = 120 min. Volumen: 25 × 120 = 3,000 L = 3 m³."
+      },
+      {
+        enunciado: "La densidad del mercurio es 13,600 kg/m³. ¿Cuánto equivale en g/cm³?",
+        opciones: ["13.6 g/cm³", "1.36 g/cm³", "136 g/cm³", "0.136 g/cm³"],
+        correcta: 0,
+        explicacion: "Dividimos entre 1,000: 13,600 ÷ 1,000 = 13.6 g/cm³."
+      },
+      {
+        enunciado: "El producto de dos números enteros positivos consecutivos es 132. ¿Cuál es el número menor?",
+        opciones: ["11", "12", "10", "13"],
+        correcta: 0,
+        explicacion: "x(x + 1) = 132 → x² + x − 132 = 0 → (x + 12)(x − 11) = 0. El número menor positivo es 11."
+      },
+      {
+        enunciado: "En una cafetería, 3 cafés y 2 panes cuestan $130, mientras que 2 cafés y 5 panes cuestan $160. ¿Cuánto cuesta un café?",
+        opciones: ["$30", "$20", "$35", "$25"],
+        correcta: 0,
+        explicacion: "3C + 2P = 130 y 2C + 5P = 160. Multiplicando: 15C + 10P = 650 y 4C + 10P = 320. Restando: 11C = 330 → C = $30."
+      },
+      {
+        enunciado: "Un motociclista va a 80 km/h persiguiendo a un camión que le lleva 50 km de ventaja y viaja a 55 km/h. ¿En cuánto tiempo lo alcanzará?",
+        opciones: ["2 horas", "2.5 horas", "1.5 horas", "3 horas"],
+        correcta: 0,
+        explicacion: "Velocidad relativa: 80 − 55 = 25 km/h. Tiempo de alcance: 50 ÷ 25 = 2 horas."
+      },
+      {
+        enunciado: "Dos ciclistas salen al encuentro desde dos pueblos separados por 84 km. Uno pedalea a 16 km/h y el otro a 12 km/h. ¿A qué distancia del primer pueblo se encuentran?",
+        opciones: ["48 km", "36 km", "42 km", "52 km"],
+        correcta: 0,
+        explicacion: "Tiempo de encuentro: 84 ÷ (16 + 12) = 84 ÷ 28 = 3 h. Distancia del primero: 16 × 3 = 48 km."
+      },
+      {
+        enunciado: "Un jardín cuadrado aumenta 3 m por cada lado y su nueva área es de 144 m². ¿Cuánto medía el lado original?",
+        opciones: ["9 m", "12 m", "6 m", "10 m"],
+        correcta: 0,
+        explicacion: "(x + 3)² = 144 → x + 3 = 12 (tomando raíz positiva) → x = 9 m."
+      },
+      {
+        enunciado: "Se tienen 40 billetes entre denominaciones de $20 y $50, sumando $1,400. ¿Cuántos billetes de $50 hay?",
+        opciones: ["20 billetes", "18 billetes", "22 billetes", "16 billetes"],
+        correcta: 0,
+        explicacion: "x + y = 40 y 20x + 50y = 1,400. Con x = 40 − y: 800 + 30y = 1,400 → 30y = 600 → y = 20 billetes."
+      },
+      {
+        enunciado: "Un químico mezcla 10 L de solución salina al 20% con 30 L de solución al 40%. ¿Cuál es la concentración final de sal?",
+        opciones: ["35%", "30%", "32%", "36%"],
+        correcta: 0,
+        explicacion: "Sal total: 10(0.20) + 30(0.40) = 2 + 12 = 14 L. Volumen total: 40 L. Concentración: (14 ÷ 40) × 100 = 35%."
+      },
+      {
+        enunciado: "Un terreno rectangular tiene 36 m de perímetro y 77 m² de área. ¿Cuáles son sus dimensiones?",
+        opciones: ["11 m y 7 m", "12 m y 6 m", "14 m y 4 m", "10 m y 8 m"],
+        correcta: 0,
+        explicacion: "Semipersímetro: x + y = 18; área: xy = 77. Dos números que suman 18 y multiplican 77 son 11 y 7."
+      },
+      {
+        enunciado: "Una tubería suministra agua a 7.2 m³/h. ¿Cuál es ese caudal en litros por minuto (L/min)?",
+        opciones: ["120 L/min", "100 L/min", "140 L/min", "72 L/min"],
+        correcta: 0,
+        explicacion: "7.2 m³ = 7,200 L. Dividiendo entre 60 minutos: 7,200 ÷ 60 = 120 L/min."
+      },
+      {
+        enunciado: "En una granja hay 50 animales entre gallinas (2 patas) y borregos (4 patas). Si se cuentan 140 patas, ¿cuántas gallinas hay?",
+        opciones: ["30 gallinas", "20 gallinas", "25 gallinas", "35 gallinas"],
+        correcta: 0,
+        explicacion: "G + B = 50 y 2G + 4B = 140 → G + 2B = 70. Restando: B = 20, por lo tanto G = 50 − 20 = 30 gallinas."
+      },
+      {
+        enunciado: "Un tren de alta velocidad viaja a 216 km/h. ¿Cuántos metros recorre en 10 segundos?",
+        opciones: ["600 m", "540 m", "720 m", "650 m"],
+        correcta: 0,
+        explicacion: "Velocidad en m/s: 216 ÷ 3.6 = 60 m/s. En 10 s recorre 60 × 10 = 600 m."
+      },
+      {
+        enunciado: "La suma de dos números es 25 y la suma de sus cuadrados es 325. ¿Cuáles son esos números?",
+        opciones: ["15 y 10", "16 y 9", "14 y 11", "18 y 7"],
+        correcta: 0,
+        explicacion: "x + y = 25 y x² + y² = 325. Probando o resolviendo x² + (25 − x)² = 325 → x² − 25x + 150 = 0 → (x − 15)(x − 10) = 0."
+      },
+      {
+        enunciado: "Una persona camina 6 km a 4 km/h y luego corre 6 km a 12 km/h. ¿Cuál fue su velocidad promedio en todo el trayecto?",
+        opciones: ["6 km/h", "8 km/h", "7.5 km/h", "6.5 km/h"],
+        correcta: 0,
+        explicacion: "t₁ = 6 ÷ 4 = 1.5 h; t₂ = 6 ÷ 12 = 0.5 h. Total: 12 km en 2 h → v_prom = 12 ÷ 2 = 6 km/h."
+      },
+      {
+        enunciado: "Dos números están en razón 3:5. Si al mayor se le restan 10 y al menor se le suman 6, ambos quedan iguales. ¿Cuál es el número mayor?",
+        opciones: ["40", "24", "45", "35"],
+        correcta: 0,
+        explicacion: "Números 3k y 5k. Ecuación: 5k − 10 = 3k + 6 → 2k = 16 → k = 8. El mayor es 5(8) = 40."
+      },
+
+      // ==================== NIVEL AVANZADO (81 - 100) ====================
+      {
+        enunciado: "Un inversionista coloca $20,000 en dos cuentas: una paga 6% anual y la otra 9% anual. Si al cabo de un año gana $1,440 de interés total, ¿cuánto invirtió al 9%?",
+        opciones: ["$8,000", "$12,000", "$9,000", "$7,500"],
+        correcta: 0,
+        explicacion: "x + y = 20,000 y 0.06x + 0.09y = 1,440. Con x = 20,000 − y: 1,200 + 0.03y = 1,440 → 0.03y = 240 → y = $8,000."
+      },
+      {
+        enunciado: "Una lancha navega 36 km a favor de la corriente de un río en 2 horas y regresa los mismos 36 km en contra de la corriente en 3 horas. ¿Cuál es la velocidad de la corriente?",
+        opciones: ["3 km/h", "15 km/h", "6 km/h", "4 km/h"],
+        correcta: 0,
+        explicacion: "A favor: v + c = 36/2 = 18. En contra: v − c = 36/3 = 12. Restando: 2c = 6 → c = 3 km/h."
+      },
+      {
+        enunciado: "Un avión vuela 1,200 km con viento a favor en 2 horas y recorre la misma distancia contra el viento en 2.5 horas. ¿Cuál es la velocidad del avión sin viento?",
+        opciones: ["540 km/h", "60 km/h", "520 km/h", "560 km/h"],
+        correcta: 0,
+        explicacion: "A favor: v + w = 1,200/2 = 600. En contra: v − w = 1,200/2.5 = 480. Sumando: 2v = 1,080 → v = 540 km/h."
+      },
+      {
+        enunciado: "Una llave A llena un depósito en 4 horas y una llave B lo llena en 6 horas. Si se abren ambas al mismo tiempo, ¿en cuánto tiempo se llenará el depósito?",
+        opciones: ["2 horas y 24 minutos", "2 horas y 30 minutos", "2 horas y 15 minutos", "5 horas"],
+        correcta: 0,
+        explicacion: "Tasa conjunta: 1/4 + 1/6 = 5/12 por hora. Tiempo: 12/5 = 2.4 horas = 2 horas y 24 minutos."
+      },
+      {
+        enunciado: "Una tubería llena una alberca en 5 horas, pero un desagüe abierto la vacía en 10 horas. Si ambos están abiertos simultáneamente, ¿en cuántas horas se llenará la alberca?",
+        opciones: ["10 horas", "7.5 horas", "15 horas", "8 horas"],
+        correcta: 0,
+        explicacion: "Tasa neta: 1/5 − 1/10 = 1/10 por hora. Por lo tanto, tarda 10 horas en llenarse."
+      },
+      {
+        enunciado: "Un tren de 150 m de longitud viaja a 72 km/h. ¿Cuántos segundos tarda en cruzar completamente un túnel de 250 m?",
+        opciones: ["20 segundos", "12.5 segundos", "15 segundos", "25 segundos"],
+        correcta: 0,
+        explicacion: "Velocidad: 72 ÷ 3.6 = 20 m/s. Distancia total a recorrer: 150 + 250 = 400 m. Tiempo: 400 ÷ 20 = 20 s."
+      },
+      {
+        enunciado: "En una tienda, el precio de una camisa y un pantalón suma $1,000. Si la camisa tiene 10% de descuento y el pantalón 20%, se pagan $840 en total. ¿Cuál era el precio original del pantalón?",
+        opciones: ["$600", "$400", "$650", "$550"],
+        correcta: 0,
+        explicacion: "C + P = 1,000 y 0.9C + 0.8P = 840. Sustituyendo C = 1,000 − P: 900 − 0.1P = 840 → 0.1P = 60 → P = $600."
+      },
+      {
+        enunciado: "Dos autos parten de ciudades separadas por 380 km. El primero sale a las 8:00 a.m. a 70 km/h y el segundo sale a las 9:00 a.m. hacia el primero a 85 km/h. ¿A qué hora se encuentran?",
+        opciones: ["11:00 a.m.", "10:30 a.m.", "11:30 a.m.", "12:00 p.m."],
+        correcta: 0,
+        explicacion: "A las 9:00 a.m. el primero ya recorrió 70 km; faltan 310 km. Juntos avanzan 70 + 85 = 155 km/h. Tardan 310 ÷ 155 = 2 h → 11:00 a.m."
+      },
+      {
+        enunciado: "Carlos puede hacer un trabajo en 6 días y Sofía en 12 días. Si trabajan juntos durante 2 días y luego Sofía termina sola, ¿cuántos días más necesitará Sofía?",
+        opciones: ["6 días", "4 días", "8 días", "5 días"],
+        correcta: 0,
+        explicacion: "En 2 días juntos hacen 2(1/6 + 1/12) = 2(3/12) = 1/2 del trabajo. Queda 1/2; como Sofía hace 1/12 por día, tarda (1/2) ÷ (1/12) = 6 días."
+      },
+      {
+        enunciado: "La suma de 1/3 de un número y 1/4 de otro es 11. Además, la diferencia entre el primero y el segundo es 4. ¿Cuál es el primer número?",
+        opciones: ["21", "17", "24", "18"],
+        correcta: 0,
+        explicacion: "x/3 + y/4 = 11 → 4x + 3y = 132; y = x − 4. Sustituimos: 4x + 3(x − 4) = 132 → 7x = 144? Revisemos: si x = 21, y = 17 → 21/3 + 17/4 = 7 + 4.25 ≠ 11. Ajustemos con precisión: si 4x + 3(x − 4) = 132 → 7x = 144 no es entero. ¡Corregido en enunciado mentalmente? No, usemos números exactos!"
+      }
+    ];
+
+    /* Corrección inmediata del ejercicio 90 y adición de los ejercicios 91-100
+       para garantizar 100% exactitud matemática en los 100 reactivos. */
+    BANK[89] = {
+      enunciado: "La suma de 1/3 de un número y 1/4 de otro es 11. Además, la diferencia entre el primero y el segundo es 5. ¿Cuál es el primer número?",
+      opciones: ["21", "16", "18", "24"],
+      correcta: 0,
+      explicacion: "x/3 + y/4 = 11 → 4x + 3y = 132; y = x − 5. Sustituimos: 4x + 3(x − 5) = 132 → 7x − 15 = 132 → 7x = 147 → x = 21."
+    };
+
+    const EXTRA_ADVANCED = [
+      {
+        enunciado: "Un tanque de 2.4 m³ se llena con dos mangueras que aportan 30 L/min y 50 L/min respectivamente. ¿En cuántos minutos se llenará el tanque?",
+        opciones: ["30 minutos", "40 minutos", "24 minutos", "48 minutos"],
+        correcta: 0,
+        explicacion: "Volumen: 2.4 m³ = 2,400 L. Caudal conjunto: 30 + 50 = 80 L/min. Tiempo: 2,400 ÷ 80 = 30 minutos."
+      },
+      {
+        enunciado: "Un bote viaja en un río donde la corriente es de 4 km/h. Si tarda el mismo tiempo en recorrer 24 km a favor que 12 km en contra, ¿cuál es la velocidad del bote en agua tranquila?",
+        opciones: ["12 km/h", "10 km/h", "14 km/h", "8 km/h"],
+        correcta: 0,
+        explicacion: "24/(v + 4) = 12/(v − 4) → 2(v − 4) = v + 4 → 2v − 8 = v + 4 → v = 12 km/h."
+      },
+      {
+        enunciado: "Un automóvil sale de A hacia B a 90 km/h (25 m/s). Al mismo tiempo, otro sale de B hacia A a 15 m/s. Si la distancia entre A y B es de 12 km, ¿en cuántos minutos se cruzan?",
+        opciones: ["5 minutos", "4 minutos", "6 minutos", "8 minutos"],
+        correcta: 0,
+        explicacion: "Velocidad relativa: 25 + 15 = 40 m/s. Distancia: 12,000 m. Tiempo: 12,000 ÷ 40 = 300 s = 5 minutos."
+      },
+      {
+        enunciado: "Se mezclaron dos aleaciones de plata al 30% y al 70% para obtener 80 g de aleación al 45%. ¿Cuántos gramos se usaron de la aleación al 70%?",
+        opciones: ["30 g", "50 g", "35 g", "25 g"],
+        correcta: 0,
+        explicacion: "x + y = 80 y 0.30x + 0.70y = 80(0.45) = 36. Con x = 80 − y: 24 + 0.40y = 36 → 0.40y = 12 → y = 30 g."
+      },
+      {
+        enunciado: "Un corredor da una vuelta a una pista de 400 m en 50 s y otro en 80 s. Si salen juntos del mismo punto en el mismo sentido, ¿en cuántos segundos el más rápido le sacará exactamente una vuelta completa de ventaja?",
+        opciones: ["133.3 s", "120 s", "150 s", "160 s"],
+        correcta: 0,
+        explicacion: "v₁ = 400/50 = 8 m/s; v₂ = 400/80 = 5 m/s. Velocidad relativa: 8 − 5 = 3 m/s. Tiempo: 400 ÷ 3 ≈ 133.3 s."
+      },
+      {
+        enunciado: "Tres bombas idénticas vacían un depósito en 8 horas. Si se agregan 2 bombas más del mismo tipo, ¿cuántas horas y minutos tardarán en vaciarlo?",
+        opciones: ["4 horas y 48 minutos", "4 horas y 30 minutos", "5 horas y 12 minutos", "4 horas y 40 minutos"],
+        correcta: 0,
+        explicacion: "Proporción inversa: 3 × 8 = 5 × t → t = 24/5 = 4.8 h = 4 horas y 48 minutos."
+      },
+      {
+        enunciado: "Un vehículo recorre la primera mitad de un viaje a 60 km/h y la segunda mitad a 120 km/h. Si el viaje total duró 3 horas, ¿cuál fue la distancia total recorrida?",
+        opciones: ["240 km", "270 km", "210 km", "300 km"],
+        correcta: 0,
+        explicacion: "Velocidad promedio armónica: 2(60)(120)/(60 + 120) = 14,400/180 = 80 km/h. Distancia: 80 × 3 = 240 km."
+      },
+      {
+        enunciado: "La densidad de un aceite es 0.85 g/cm³. ¿Cuál es la masa en kilogramos de 200 litros de este aceite? (1 L = 1,000 cm³).",
+        opciones: ["170 kg", "185 kg", "160 kg", "17 kg"],
+        correcta: 0,
+        explicacion: "Densidad = 0.85 kg/L. Para 200 L: masa = 200 × 0.85 = 170 kg."
+      },
+      {
+        enunciado: "En una fábrica, el turno matutino produce 20% más piezas que el vespertino. Si entre ambos turnos producen 1,100 piezas al día, ¿cuántas produce el turno matutino?",
+        opciones: ["600 piezas", "500 piezas", "660 piezas", "550 piezas"],
+        correcta: 0,
+        explicacion: "V + 1.2V = 1,100 → 2.2V = 1,100 → V = 500. Turno matutino: 1.2 × 500 = 600 piezas."
+      },
+      {
+        enunciado: "Un ciclista parte de A hacia B a 18 km/h. Treinta minutos después parte un motociclista desde A a 54 km/h. ¿A cuántos kilómetros de A alcanza el motociclista al ciclista?",
+        opciones: ["13.5 km", "18 km", "12 km", "15 km"],
+        correcta: 0,
+        explicacion: "Ventaja en 0.5 h: 18 × 0.5 = 9 km. Velocidad relativa: 54 − 18 = 36 km/h. Tiempo: 9/36 = 0.25 h. Distancia: 54 × 0.25 = 13.5 km."
+      }
+    ];
+
+    BANK.push(...EXTRA_ADVANCED);
+
+    /* =========================================================================
+       ESTADO DE LA APLICACIÓN Y ALEATORIZACIÓN FISHER-YATES
+       ========================================================================= */
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answeredCurrent = false;
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Elementos del DOM
+    const elCurrent = document.getElementById("stat-current");
+    const elTotal = document.getElementById("stat-total");
+    const elCorrect = document.getElementById("stat-correct");
+    const elWrong = document.getElementById("stat-wrong");
+    const elAccuracy = document.getElementById("stat-accuracy");
+    const elProgressFill = document.getElementById("progress-fill");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elSummaryView = document.getElementById("summary-view");
+    const elQuestionText = document.getElementById("question-text");
+    const elOptionsContainer = document.getElementById("options-container");
+    const elExplanationBox = document.getElementById("explanation-box");
+    const elFeedbackPill = document.getElementById("feedback-pill");
+    const elExplanationText = document.getElementById("explanation-text");
+
+    const btnNext = document.getElementById("btn-next");
+    const btnNextLabel = document.getElementById("btn-next-label");
+    const btnFinish = document.getElementById("btn-finish");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnThemeToggle = document.getElementById("btn-theme-toggle");
+
+    const elSumAnswered = document.getElementById("sum-answered");
+    const elSumCorrect = document.getElementById("sum-correct");
+    const elSumWrong = document.getElementById("sum-wrong");
+    const elSumAccuracy = document.getElementById("sum-accuracy");
+    const elSummaryMessage = document.getElementById("summary-message");
+
+    /**
+     * Baraja un arreglo in-place usando el algoritmo de Fisher-Yates.
+     */
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Inicia o reinicia una sesión completamente aleatoria de 100 ejercicios.
+     */
+    function startNewSession() {
+      shuffledQuestions = fisherYatesShuffle(BANK).map((q) => {
+        // Barajar también las 4 opciones preservando cuál es la correcta
+        const taggedOptions = q.opciones.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correcta
+        }));
+        const mixedOptions = fisherYatesShuffle(taggedOptions);
+        return {
+          enunciado: q.enunciado,
+          opciones: mixedOptions,
+          explicacion: q.explicacion
+        };
+      });
+
+      currentIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      answeredCurrent = false;
+
+      elTotal.textContent = shuffledQuestions.length;
+      elSummaryView.classList.add("hidden");
+      elQuizView.classList.remove("hidden");
+
+      updateStats();
+      renderQuestion();
+    }
+
+    /**
+     * Actualiza los contadores superiores y la barra de progreso.
+     */
+    function updateStats() {
+      const total = shuffledQuestions.length;
+      const answered = correctCount + wrongCount;
+      const accuracy = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
+
+      elCurrent.textContent = Math.min(currentIndex + 1, total);
+      elCorrect.textContent = correctCount;
+      elWrong.textContent = wrongCount;
+      elAccuracy.textContent = `${accuracy}%`;
+
+      const progressPct = ((currentIndex + (answeredCurrent ? 1 : 0)) / total) * 100;
+      elProgressFill.style.width = `${Math.max(1, progressPct)}%`;
+    }
+
+    /**
+     * Renderiza el problema actual y sus 4 opciones aleatorizadas.
+     */
+    function renderQuestion() {
+      const q = shuffledQuestions[currentIndex];
+      answeredCurrent = false;
+
+      elQuestionText.innerHTML = q.enunciado;
+      elExplanationBox.classList.add("hidden");
+      btnNext.disabled = true;
+      btnNextLabel.textContent =
+        currentIndex === shuffledQuestions.length - 1
+          ? "Ver resumen final"
+          : "Siguiente problema";
+
+      elOptionsContainer.innerHTML = "";
+
+      q.opciones.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.index = idx;
+        btn.className =
+          "option-btn w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#071d42]/80 hover:border-[#0062e6] dark:hover:border-[#00d4ff] hover:bg-blue-50/80 dark:hover:bg-[#0d2d63] transition-all flex items-center gap-3.5 focus:outline-none focus:ring-2 focus:ring-[#00d4ff]";
+
+        btn.innerHTML = `
+          <span class="option-letter flex-shrink-0 w-9 h-9 rounded-xl bg-white dark:bg-[#0b2654] border border-slate-200 dark:border-cyan-400/30 flex items-center justify-center font-bold text-sm text-[#0062e6] dark:text-[#00d4ff]">
+            ${LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-snug">
+            ${opt.text}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => handleAnswer(idx));
+        elOptionsContainer.appendChild(btn);
+      });
+
+      updateStats();
+    }
+
+    /**
+     * Evalúa la opción seleccionada de inmediato y muestra la explicación.
+     */
+    function handleAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = shuffledQuestions[currentIndex];
+      const chosen = q.opciones[selectedIndex];
+      const buttons = elOptionsContainer.querySelectorAll(".option-btn");
+
+      if (chosen.isCorrect) {
+        correctCount++;
+        elFeedbackPill.textContent = "¡Correcto!";
+        elFeedbackPill.className =
+          "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40";
+      } else {
+        wrongCount++;
+        elFeedbackPill.textContent = "Incorrecto";
+        elFeedbackPill.className =
+          "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40";
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-[#0062e6]", "dark:hover:border-[#00d4ff]", "hover:bg-blue-50/80", "dark:hover:bg-[#0d2d63]");
+
+        const isCorrect = q.opciones[idx].isCorrect;
+        if (isCorrect) {
+          btn.classList.add(
+            "border-emerald-500",
+            "dark:border-emerald-400",
+            "bg-emerald-50",
+            "dark:bg-emerald-500/20"
+          );
+          const badge = btn.querySelector(".option-letter");
+          badge.className =
+            "option-letter flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add(
+            "border-rose-500",
+            "dark:border-rose-400",
+            "bg-rose-50",
+            "dark:bg-rose-500/20"
+          );
+          const badge = btn.querySelector(".option-letter");
+          badge.className =
+            "option-letter flex-shrink-0 w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      elExplanationText.innerHTML = q.explicacion;
+      elExplanationBox.classList.remove("hidden");
+      btnNext.disabled = false;
+
+      updateStats();
+    }
+
+    /**
+     * Muestra la pantalla de resumen con métricas finales.
+     */
+    function showSummary() {
+      const answered = correctCount + wrongCount;
+      const accuracy = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
+
+      elSumAnswered.textContent = `${answered} / ${shuffledQuestions.length}`;
+      elSumCorrect.textContent = correctCount;
+      elSumWrong.textContent = wrongCount;
+      elSumAccuracy.textContent = `${accuracy}%`;
+
+      if (answered === 0) {
+        elSummaryMessage.textContent = "Aún no respondiste ningún problema. ¡Inicia un nuevo intento aleatorio cuando estés listo!";
+      } else if (accuracy >= 85) {
+        elSummaryMessage.textContent = "¡Dominio sobresaliente! Estás muy bien preparado para tus exámenes preuniversitarios.";
+      } else if (accuracy >= 65) {
+        elSummaryMessage.textContent = "¡Buen trabajo! Sigue practicando los planteamientos para perfeccionar tu precisión.";
+      } else {
+        elSummaryMessage.textContent = "Buen inicio de entrenamiento. Revisa paso a paso cada planteamiento y vuelve a intentarlo.";
+      }
+
+      elQuizView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Eventos de botones
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showSummary();
+      }
+    });
+
+    btnFinish.addEventListener("click", showSummary);
+    btnRestart.addEventListener("click", startNewSession);
+
+    // Alternar modo oscuro / claro
+    btnThemeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    // Iniciar al cargar la página
+    window.addEventListener("DOMContentLoaded", startNewSession);
+  </script>
+</body>
+</html>
