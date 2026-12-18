@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROF JUAN COS | Entrenador Híbrido: Salud + Español y Matemáticas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            brand: ['Montserrat', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#03112b',
+            navyMid: '#071d42',
+            navyCard: '#0b2654',
+            electricBlue: '#0062e6',
+            brightCyan: '#00d4ff',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .brand-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 0 #0062e6, 0 6px 14px rgba(0, 212, 255, 0.35);
+    }
+
+    html:not(.dark) .brand-logo-text {
+      text-shadow: 0 2px 0 #00d4ff, 0 4px 10px rgba(0, 98, 230, 0.25);
+    }
+
+    .bg-brand-dark {
+      background: radial-gradient(circle at top right, #0a2d6b 0%, #071d42 40%, #03112b 100%);
+    }
+
+    .bg-brand-light {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f2ff 50%, #f8fafc 100%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .block-locked {
+      opacity: 0.42;
+      pointer-events: none;
+      filter: grayscale(0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-brand-light dark:bg-brand-dark text-slate-800 dark:text-[#f8fafc] transition-colors duration-300 flex flex-col">
+
+  <!-- Encabezado principal -->
+  <header class="w-full border-b border-blue-200/70 dark:border-cyan-400/20 bg-white/85 dark:bg-[#03112b]/90 backdrop-blur-md sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Logotipo tipográfico y título -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#00d4ff] via-[#0062e6] to-[#03112b] p-[2px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full rounded-2xl bg-[#03112b] flex items-center justify-center">
+            <span class="font-brand font-black text-sm sm:text-base text-white tracking-tighter">JC</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="brand-logo-text font-black text-lg sm:text-xl leading-none text-[#0062e6] dark:text-white truncate">
+            PROF JUAN <span class="text-[#0099cc] dark:text-[#00d4ff]">COS</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-cyan-100/80 truncate mt-1">
+            Entrenador Híbrido Preuniversitario · Salud + Español / Matemáticas
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles del encabezado -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2.5 rounded-xl border border-blue-200 dark:border-cyan-400/30 bg-blue-50/80 dark:bg-[#0b2654]/80 hover:bg-blue-100 dark:hover:bg-[#103575] text-slate-700 dark:text-cyan-200 transition-all focus:outline-none focus:ring-2 focus:ring-[#00d4ff]"
+          title="Alternar modo claro / oscuro"
+        >
+          <!-- Icono Sol (modo oscuro) -->
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.07 6.07-.7-.7M6.34 6.34l-.7-.7m12.73 0-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Icono Luna (modo claro) -->
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel superior de estadísticas en tiempo real -->
+    <div id="stats-bar" class="border-t border-blue-100 dark:border-cyan-400/15 bg-blue-50/60 dark:bg-[#071d42]/90">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs sm:text-sm">
+          <!-- Progreso -->
+          <div class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-100">
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0062e6]/15 dark:bg-[#00d4ff]/15 text-[#0062e6] dark:text-[#00d4ff] font-bold">
+              Pregunta <span id="stat-current" class="mx-1">1</span> de <span id="stat-total" class="ml-1">60</span>
+            </span>
+          </div>
+
+          <!-- Contadores -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Puntos:</span>
+              <span id="stat-points" class="font-bold">0 / 0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>Errores:</span>
+              <span id="stat-wrong" class="font-bold">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0062e6]/15 border border-[#0062e6]/30 dark:border-cyan-400/30 text-[#0062e6] dark:text-[#00d4ff] font-semibold">
+              <span>Precisión:</span>
+              <span id="stat-accuracy" class="font-bold">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-[#03112b] rounded-full overflow-hidden mt-2.5">
+          <div
+            id="progress-fill"
+            class="h-full bg-gradient-to-r from-[#0062e6] to-[#00d4ff] rounded-full transition-all duration-300"
+            style="width: 1.6%;"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- Vista del Entrenador (Pregunta activa) -->
+    <section id="quiz-view" class="space-y-5 fade-in">
+      <!-- Tarjeta del problema -->
+      <div class="rounded-3xl bg-white/95 dark:bg-[#0b2654]/90 border border-blue-200/80 dark:border-cyan-400/25 shadow-xl shadow-blue-950/10 dark:shadow-black/40 p-5 sm:p-8 backdrop-blur-sm">
+
+        <!-- Cabecera de la pregunta -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="question-code" class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-extrabold tracking-wider bg-[#0062e6] text-white shadow-sm">
+              CEP001
+            </span>
+            <span id="question-area-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-cyan-500/15 text-[#0062e6] dark:text-[#00d4ff] border border-cyan-400/30">
+              Salud + Español
+            </span>
+            <span id="question-value-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#071d42] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-cyan-400/20">
+              Valor: 2 puntos (1 por bloque)
+            </span>
+          </div>
+
+          <!-- Opción para bloquear el bloque de Ciencias de la Salud -->
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-500/20 transition-colors">
+            <input id="toggle-lock-health" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            <span>Bloquear bloque de Salud (evaluar solo Español/Mat.)</span>
+          </label>
+        </div>
+
+        <!-- Enunciado -->
+        <div id="question-text" class="text-base sm:text-lg md:text-xl font-semibold leading-relaxed text-slate-900 dark:text-[#f8fafc] mb-6 whitespace-pre-line">
+          Cargando problema...
+        </div>
+
+        <!-- Dos bloques de opciones -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Bloque 1: Ciencias de la Salud (a - d) -->
+          <div id="block-health-wrapper" class="rounded-2xl border border-blue-200/80 dark:border-cyan-400/25 bg-blue-50/40 dark:bg-[#071d42]/65 p-4 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0062e6] dark:text-[#00d4ff]">
+                Bloque 1 (a - d) · Ciencias de la Salud
+              </h2>
+              <span id="health-status-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#0062e6]/15 text-[#0062e6] dark:text-[#00d4ff]">
+                1 punto
+              </span>
+            </div>
+            <div id="options-health" class="grid grid-cols-1 gap-2.5"></div>
+          </div>
+
+          <!-- Bloque 2: Español o Matemáticas (e - h) -->
+          <div id="block-second-wrapper" class="rounded-2xl border border-blue-200/80 dark:border-cyan-400/25 bg-blue-50/40 dark:bg-[#071d42]/65 p-4 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 id="second-block-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0062e6] dark:text-[#00d4ff]">
+                Bloque 2 (e - h) · Español / Matemáticas
+              </h2>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#0062e6]/15 text-[#0062e6] dark:text-[#00d4ff]">
+                1 punto
+              </span>
+            </div>
+            <div id="options-second" class="grid grid-cols-1 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Recuadro de Justificación (oculto hasta calificar) -->
+        <div id="explanation-box" class="hidden mt-6 rounded-2xl border border-blue-200 dark:border-cyan-400/30 bg-blue-50/80 dark:bg-[#071d42]/90 p-4 sm:p-5 fade-in">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="feedback-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <h3 class="text-sm sm:text-base font-bold text-[#0062e6] dark:text-[#00d4ff]">
+              Justificación de ambos conceptos
+            </h3>
+          </div>
+          <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200"></p>
+        </div>
+
+        <!-- Acciones inferiores -->
+        <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-cyan-400/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            id="btn-finish"
+            type="button"
+            class="px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-cyan-400/30 text-slate-700 dark:text-cyan-100 hover:bg-slate-100 dark:hover:bg-[#071d42] transition-all"
+          >
+            Finalizar y ver tabla resumen
+          </button>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <button
+              id="btn-check"
+              type="button"
+              disabled
+              class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/20 transition-all"
+            >
+              Calificar pregunta
+            </button>
+
+            <button
+              id="btn-next"
+              type="button"
+              disabled
+              class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-[#0062e6] to-[#00b4d8] hover:from-[#0052c4] hover:to-[#009ec2] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
+            >
+              <span id="btn-next-label">Siguiente problema</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista de Resumen Final -->
+    <section id="summary-view" class="hidden fade-in space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-[#0b2654]/95 border border-blue-200 dark:border-cyan-400/30 shadow-2xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0062e6] to-[#00d4ff] flex items-center justify-center text-white shadow-lg shadow-cyan-500/30 mb-4">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Resumen del Entrenamiento Híbrido
+          </h2>
+          <p id="summary-message" class="text-sm sm:text-base text-slate-600 dark:text-cyan-100/80 max-w-xl mx-auto">
+            Resultados detallados por código de reactivo.
+          </p>
+        </div>
+
+        <!-- Tarjetas de métricas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8 text-center">
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#071d42] border border-slate-200 dark:border-cyan-400/20 p-4">
+            <div class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Respondidas</div>
+            <div id="sum-answered" class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-4">
+            <div class="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">Puntos (Buenas)</div>
+            <div id="sum-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0 / 0</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 p-4">
+            <div class="text-xs font-semibold uppercase text-rose-700 dark:text-rose-300">Bloques Malos</div>
+            <div id="sum-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-blue-50 dark:bg-[#0062e6]/20 border border-blue-200 dark:border-cyan-400/30 p-4">
+            <div class="text-xs font-semibold uppercase text-[#0062e6] dark:text-[#00d4ff]">Acierto</div>
+            <div id="sum-accuracy" class="text-2xl sm:text-3xl font-extrabold text-[#0062e6] dark:text-[#00d4ff] mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- Tabla de resultados detallados -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-cyan-400/25 mb-8">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-[#071d42] text-slate-700 dark:text-cyan-200 border-b border-slate-200 dark:border-cyan-400/20">
+                <th class="py-3 px-3 font-bold">Código</th>
+                <th class="py-3 px-3 font-bold">Área</th>
+                <th class="py-3 px-3 font-bold">Pts</th>
+                <th class="py-3 px-3 font-bold">Salud: Seleccionada</th>
+                <th class="py-3 px-3 font-bold">Salud: Correcta</th>
+                <th class="py-3 px-3 font-bold">Esp/Mat: Seleccionada</th>
+                <th class="py-3 px-3 font-bold">Esp/Mat: Correcta</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 dark:divide-cyan-400/15 bg-white/70 dark:bg-[#0b2654]/60">
+              <!-- Filas dinámicas -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="text-center">
+          <button
+            id="btn-restart"
+            type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-[#0062e6] to-[#00d4ff] hover:from-[#0052c4] hover:to-[#00b8e6] shadow-lg shadow-cyan-500/25 transition-all"
+          >
+            Nuevo intento aleatorio
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora Básica con Raíz Cuadrada (hasta abajo) -->
+    <section aria-label="Calculadora básica" class="rounded-3xl bg-white/95 dark:bg-[#0b2654]/90 border border-blue-200/80 dark:border-cyan-400/25 shadow-xl p-5 sm:p-6 max-w-md mx-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00d4ff]"></span>
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#0062e6] dark:text-[#00d4ff]">
+            Calculadora Básica
+          </h2>
+        </div>
+        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Incluye raíz cuadrada (√)</span>
+      </div>
+
+      <!-- Pantalla de calculadora -->
+      <div class="rounded-2xl bg-slate-100 dark:bg-[#03112b] border border-slate-200 dark:border-cyan-400/25 p-3.5 mb-3 text-right">
+        <div id="calc-history" class="text-xs text-slate-500 dark:text-cyan-300/70 min-h-[1rem] truncate"></div>
+        <div id="calc-display" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight truncate">0</div>
+      </div>
+
+      <!-- Botones -->
+      <div class="grid grid-cols-4 gap-2 text-sm sm:text-base font-bold">
+        <button type="button" data-calc="C" class="calc-btn py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 border border-rose-500/30 transition-all">C</button>
+        <button type="button" data-calc="DEL" class="calc-btn py-3 rounded-xl bg-slate-200/80 dark:bg-[#071d42] hover:bg-slate-300 dark:hover:bg-[#103575] text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-cyan-400/20 transition-all">⌫</button>
+        <button type="button" data-calc="SQRT" class="calc-btn py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-[#0062e6] dark:text-[#00d4ff] border border-cyan-400/30 transition-all">√x</button>
+        <button type="button" data-calc="/" class="calc-btn py-3 rounded-xl bg-[#0062e6]/15 hover:bg-[#0062e6]/25 text-[#0062e6] dark:text-[#00d4ff] border border-[#0062e6]/30 dark:border-cyan-400/30 transition-all">÷</button>
+
+        <button type="button" data-calc="7" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">7</button>
+        <button type="button" data-calc="8" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">8</button>
+        <button type="button" data-calc="9" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">9</button>
+        <button type="button" data-calc="*" class="calc-btn py-3 rounded-xl bg-[#0062e6]/15 hover:bg-[#0062e6]/25 text-[#0062e6] dark:text-[#00d4ff] border border-[#0062e6]/30 dark:border-cyan-400/30 transition-all">×</button>
+
+        <button type="button" data-calc="4" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">4</button>
+        <button type="button" data-calc="5" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">5</button>
+        <button type="button" data-calc="6" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">6</button>
+        <button type="button" data-calc="-" class="calc-btn py-3 rounded-xl bg-[#0062e6]/15 hover:bg-[#0062e6]/25 text-[#0062e6] dark:text-[#00d4ff] border border-[#0062e6]/30 dark:border-cyan-400/30 transition-all">−</button>
+
+        <button type="button" data-calc="1" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">1</button>
+        <button type="button" data-calc="2" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">2</button>
+        <button type="button" data-calc="3" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">3</button>
+        <button type="button" data-calc="+" class="calc-btn py-3 rounded-xl bg-[#0062e6]/15 hover:bg-[#0062e6]/25 text-[#0062e6] dark:text-[#00d4ff] border border-[#0062e6]/30 dark:border-cyan-400/30 transition-all">+</button>
+
+        <button type="button" data-calc="SIGN" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">±</button>
+        <button type="button" data-calc="0" class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">0</button>
+        <button type="button" data-calc="." class="calc-btn py-3 rounded-xl bg-slate-50 dark:bg-[#071d42]/90 hover:bg-blue-50 dark:hover:bg-[#103575] border border-slate-200 dark:border-cyan-400/20 transition-all">.</button>
+        <button type="button" data-calc="=" class="calc-btn py-3 rounded-xl bg-gradient-to-r from-[#0062e6] to-[#00b4d8] hover:from-[#0052c4] hover:to-[#009ec2] text-white shadow-md transition-all">=</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="w-full py-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-blue-200/50 dark:border-cyan-400/10">
+    © PROF JUAN COS · Entrenador Híbrido Preuniversitario · 60 reactivos (Salud + Español / Matemáticas)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       BANCO DE 60 REACTIVOS HÍBRIDOS (CEP001 - CEP060)
+       - Bloque 1 (a-d): Ciencias de la Salud / Premedicina (temas explícitos)
+       - Bloque 2 (e-h): Español (Redacción Indirecta) o Matemáticas (Aritmética)
+       - Longitud balanceada: las respuestas correctas NO son sistemáticamente
+         más largas que los distractores.
+       ========================================================================= */
+    const LEGEND = "Lee este texto y responde adecuadamente los dos conceptos: ";
+
+    const BANK = [
+      {
+        code: "CEP001",
+        secondArea: "Español",
+        enunciado: LEGEND + "El hígado produce y libera los líquidos biliares hacia el duodeno; _______, secreta la bilis que actúa sobre el bolo alimenticio. Si un paciente presenta inflamación en el órgano del sistema linfático ubicado en el lado izquierdo del abdomen, ¿qué término técnico alude a esa estructura y qué marcador de reformulación completa el enunciado?",
+        saludOpciones: ["Esplénico", "Hepático biliar", "Vesical abdominal", "Pancreático exócrino"],
+        saludCorrecta: 0,
+        segundoOpciones: ["es decir", "sin embargo tampoco", "mejor dicho aunque", "más bien por consiguiente"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El término 'esplénico' hace referencia al bazo, estructura del sistema linfático situada en el lado izquierdo del abdomen. Español: 'es decir' es el marcador textual de reformulación adecuado para explicar la idea anterior."
+      },
+      {
+        code: "CEP002",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una población de 120,000 habitantes se propaga un agente infeccioso caracterizado por poseer una cápside proteica que envuelve su material genético. Si afecta al 22 % de la población y de los afectados muere 1 de cada 9 personas, ¿qué tipo de agente causal es y qué porcentaje de mortalidad representa respecto a la población total?",
+        saludOpciones: ["Virus", "Helminto intestinal", "Entidad fúngica levaduriforme", "Bacteria grampositiva"],
+        saludCorrecta: 0,
+        segundoOpciones: ["2.44 %", "11.11 %", "1.98 %", "19.56 %"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La cápside es la cubierta proteica propia de los virus que envuelve su material genético. Matemáticas: Afectados = 22% de 120,000 = 26,400; fallecidos = 26,400 ÷ 9 ≈ 2,933.33; porcentaje respecto al total = (2,933.33 ÷ 120,000) × 100 = 2.44 % (equivalente a 22 % ÷ 9)."
+      },
+      {
+        code: "CEP003",
+        secondArea: "Español",
+        enunciado: LEGEND + "Resulta complejo controlar una alergia grave _______ los mastocitos liberan mediadores inflamatorios como la histamina. ¿Qué grupo de fármacos bloquea esa unión para modular los síntomas alérgicos y qué conjunción causal completa correctamente la oración?",
+        saludOpciones: ["Antihistamínicos", "Antibióticos de amplio espectro", "Analgésicos antipiréticos", "Anticoagulantes orales"],
+        saludCorrecta: 0,
+        segundoOpciones: ["porque", "porqué", "por qué", "no obstante"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los antihistamínicos bloquean la unión de la histamina liberada por mastocitos y basófilos para tratar reacciones alérgicas. Español: 'porque' es la conjunción causal que vincula el efecto con su causa."
+      },
+      {
+        code: "CEP004",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una clínica, un paciente adulto llega con tensión arterial de 110/70 mmHg, frecuencia respiratoria de 20/min y temperatura de 38.9 °C. Mientras tanto, el refrigerador de biológicos registra 6 °C bajo cero y durante la madrugada desciende el doble. ¿Cuál signo vital del paciente está fuera de lo normal y qué operación representa la ley de los signos (positivo por negativo) del refrigerador?",
+        saludOpciones: ["Temperatura", "Frecuencia respiratoria basal", "Tensión arterial sistólica", "Pulso periférico venoso"],
+        saludCorrecta: 0,
+        segundoOpciones: ["2(−6 °C) = −12 °C", "−2(−6 °C) = +12 °C", "(−6 °C) + (−2 °C) = −8 °C", "2(+6 °C) = +12 °C"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El rango normal de temperatura adulta es 36.5 a 37.5 °C, por lo que 38.9 °C indica fiebre. Matemáticas: El producto de un número positivo (2) por uno negativo (−6 °C) da un resultado negativo: 2(−6 °C) = −12 °C."
+      },
+      {
+        code: "CEP005",
+        secondArea: "Español",
+        enunciado: LEGEND + "Durante la consulta, la doctora explicó que la _______ consiste en la transformación por hidrólisis de las biomoléculas de los alimentos mediante enzimas. Si el texto continúa con: '_______ infinidad de nutrientes listos para atravesar la membrana', ¿qué etapa digestiva y qué forma verbal con concordancia correcta completan los espacios?",
+        saludOpciones: ["digestión", "absorción intestinal directa", "secreción glandular exócrina", "propulsión esofágica"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Existían", "Existía", "Había sido", "Permanecía estable"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La digestión transforma por hidrólisis los alimentos en nutrientes pequeños con ayuda de enzimas. Español: Los sustantivos cuantificadores sin determinante como 'infinidad' exigen el verbo en plural ('Existían infinidad de nutrientes')."
+      },
+      {
+        code: "CEP006",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Una persona comienza con fiebre, cefalalgia y molestias faríngeas días después de viajar junto a un pasajero con varicela. Si en su comunidad se detectan inicialmente 8 casos y la cantidad de infectados se duplica cada 6 días, ¿en qué fase del período patogénico está el paciente y cuántos infectados habrá exactamente al cumplirse 30 días (5 duplicaciones)?",
+        saludOpciones: ["Horizonte clínico", "Periodo de convalecencia tardía", "Etapa prepatogénica inicial", "Fase de incubación asintomática"],
+        saludCorrecta: 0,
+        segundoOpciones: ["256", "96", "512", "128"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El horizonte clínico es el momento en que aparecen los primeros signos y síntomas de la enfermedad. Matemáticas: Progresión geométrica 8 × 2^5 = 8 × 32 = 256 infectados."
+      },
+      {
+        code: "CEP007",
+        secondArea: "Español",
+        enunciado: LEGEND + "Los investigadores recurrieron a la _______ clínica para analizar la desviación del estado fisiológico que define a la enfermedad según la OMS, y confirmaron que la testosterona mantiene los caracteres sexuales secundarios masculinos. ¿Qué órgano secreta principalmente dicha hormona y cuál opción está acentuada correctamente?",
+        saludOpciones: ["Testículos", "Glándula hipófisis anterior", "Corteza suprarrenal", "Epidídimo prostático"],
+        saludCorrecta: 0,
+        segundoOpciones: ["casuística", "casuistica", "constituída", "veintiun"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La testosterona es la principal hormona secretada en los testículos. Español: 'casuística' es palabra esdrújula con diptongo de dos vocales cerradas, por lo que lleva tilde en la segunda vocal (uí)."
+      },
+      {
+        code: "CEP008",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un médico prescribe tres fármacos para un cuadro complejo: el primero cada 8 horas, el segundo cada 12 horas y el tercero cada 15 horas. Además, solicita evitar la vía contraindicada si el paciente pierde el estado de conciencia. ¿Qué vía está contraindicada en un paciente inconsciente y después de cuántas horas volverán a coincidir las tres tomas?",
+        saludOpciones: ["Oral", "Intravenosa periférica", "Tópica cutánea", "Subcutánea profunda"],
+        saludCorrecta: 0,
+        segundoOpciones: ["120 horas", "60 horas", "240 horas", "90 horas"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Un paciente inconsciente no controla la deglución, por lo que la vía oral está contraindicada. Matemáticas: El mínimo común múltiplo de 8, 12 y 15 es 120 horas."
+      },
+      {
+        code: "CEP009",
+        secondArea: "Español",
+        enunciado: LEGEND + "La doctora Elena es _______ que estudia cómo el estómago realiza el almacenamiento, trituración, mezcla y propulsión del bolo alimenticio. ¿A qué órgano corresponde esa función motora y qué construcción partitiva presenta concordancia de género correcta?",
+        saludOpciones: ["Estómago", "Intestino delgado proximal", "Cavidad oral faríngea", "Esófago torácico"],
+        saludCorrecta: 0,
+        segundoOpciones: ["una de las especialistas", "una de los especialistas", "uno de las especialistas", "una de los médicos cirujanos"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El estómago cumple las funciones motoras de almacenamiento, trituración, mezcla y propulsión del bolo. Español: Con cuantificador femenino ('una') en construcción partitiva, el sustantivo del todo debe ir en femenino ('una de las especialistas')."
+      },
+      {
+        code: "CEP010",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un banco de sangre debe envasar 256 mL de plasma rico en la proteína encargada de transportar vitaminas y 96 mL de suero fisiológico en frascos iguales de la máxima capacidad posible sin desperdiciar líquido. ¿Cuál es esa proteína plasmática y qué capacidad tendrá cada frasco?",
+        saludOpciones: ["Albúmina", "Transferrina sérica", "Tiroglobulina plasmática", "Hemoglobina globular"],
+        saludCorrecta: 0,
+        segundoOpciones: ["32 mL", "16 mL", "48 mL", "64 mL"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La albúmina es la principal proteína del plasma encargada de transportar vitaminas, enzimas y hormonas. Matemáticas: El máximo común divisor (MCD) de 256 y 96 es 32 mL."
+      },
+      {
+        code: "CEP011",
+        secondArea: "Español",
+        enunciado: LEGEND + "Es lí___ito y signo de sensate___ que los médicos se cer___ioren del parente___co al estudiar la hemofilia. ¿Cuál es el origen genético de esta enfermedad y qué secuencia de grafías completa correctamente la oración?",
+        saludOpciones: ["Ligada al cromosoma X", "Causada por una trisomía autosómica", "Herencia autosómica dominante simple", "Deleción mitocondrial materna"],
+        saludCorrecta: 0,
+        segundoOpciones: ["c - z - c - s", "s - z - s - z", "z - s - c - s", "c - s - c - z"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La hemofilia es una enfermedad hereditaria ligada al cromosoma X. Español: Se escribe 'lícito' (-ícito), 'sensatez' (-ez), 'cercioren' (cerc-) y 'parentesco' (-esco)."
+      },
+      {
+        code: "CEP012",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una campaña de prevención primaria contra infecciones gastrointestinales, un albergue atiende a 60 personas con agua potable y alimentos para 18 días a razón de 3 comidas diarias. Si se suman 12 personas más y se ajustan a 2 comidas diarias, ¿qué acción corresponde a prevención primaria y cuántos días durarán los víveres?",
+        saludOpciones: ["Lavarse las manos antes de comer", "Realizar pruebas de laboratorio tempranas", "Iniciar terapia de rehabilitación física", "Administrar suero hospitalario intravenoso"],
+        saludCorrecta: 0,
+        segundoOpciones: ["22.5 días", "21.6 días", "32.4 días", "18.5 días"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Lavarse las manos y evitar comer en la calle elimina factores de riesgo antes de que aparezca la enfermedad (prevención primaria). Matemáticas: (60 × 18 × 3) ÷ (72 × 2) = 3,240 ÷ 144 = 22.5 días."
+      },
+      {
+        code: "CEP013",
+        secondArea: "Español",
+        enunciado: LEGEND + "Relaciona el dato clínico o concepto con su definición:\nA. Cianosis | B. Respiración celular | C. Retinol\nI. Reacción catabólica que libera energía para sintetizar ATP.\nII. Vitamina que mantiene la visión en luz reducida.\nIII. Signo clínico observable y fiable.\nAdemás, identifica la oración redactada correctamente con el sufijo '-avo'.",
+        saludOpciones: ["A-III, B-I, C-II", "A-I, B-III, C-II", "A-III, B-II, C-I", "A-II, B-I, C-III"],
+        saludCorrecta: 0,
+        segundoOpciones: ["La doceava parte del presupuesto irá a salud", "El paciente acudió en su quinceavo cumpleaños", "El laboratorio está en el diecinueveavo piso", "Celebraron el onceavo congreso de premedicina"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La cianosis es un signo observable (A-III), la respiración celular es catabólica (B-I) y el retinol mantiene la visión con poca luz (C-II). Español: El sufijo '-avo' solo se usa para partitivos ('doceava parte'), nunca como ordinal."
+      },
+      {
+        code: "CEP014",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un equipo médico filtra un líquido a razón de 65 mL cada 3 minutos para simular la reabsorción de agua que ocurre en el aparato urinario bajo acción de la hormona antidiurética. ¿Qué órgano contiene la nefrona encargada de esta función y cuántos minutos tardará el equipo en procesar 1,950 mL?",
+        saludOpciones: ["Riñón", "Uréter derecho", "Vejiga urinaria muscular", "Uretra membranosa"],
+        saludCorrecta: 0,
+        segundoOpciones: ["90 minutos", "60 minutos", "130 minutos", "45 minutos"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La nefrona es la unidad estructural del riñón y realiza la reabsorción tubular de agua. Matemáticas: Regla de tres directa: (1,950 × 3) ÷ 65 = 5,850 ÷ 65 = 90 minutos."
+      },
+      {
+        code: "CEP015",
+        secondArea: "Español",
+        enunciado: LEGEND + "En la glucólisis, la hexocinasa fosforila la glucosa tomando fosfato del ATP para formar _______; sin embargo, muchos estudiantes confunden el paso, aun _______ varias veces. ¿Qué molécula se obtiene y cuál forma verbal con pronombres enclíticos está acentuada correctamente?",
+        saludOpciones: ["glucosa-6-fosfato", "fructosa-1,6-bifosfato", "fructosa-6-fosfato terminal", "piruvato deshidrogenado"],
+        saludCorrecta: 0,
+        segundoOpciones: ["diciéndoselos", "diciendoselos", "estáte quieto", "pónlas en práctica"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La hexocinasa convierte la glucosa en glucosa-6-fosfato usando ATP. Español: 'diciéndoselos' es sobresdrújula y lleva tilde obligatoria; 'estate' y 'ponlas' son graves terminadas en vocal y 's', por lo que no llevan tilde."
+      },
+      {
+        code: "CEP016",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "La bacteria Helicobacter pylori ocasiona úlceras y hemorragias gastrointestinales. Si en una muestra de cultivo existen 6.432 × 10⁹ bacterias y se reparten en alícuotas de 6 × 10³ bacterias cada una, ¿a qué tipo de agente causal pertenece este microorganismo y cuántas alícuotas se obtienen?",
+        saludOpciones: ["Biológico", "Físico térmico", "Químico corrosivo", "Mecánico traumático"],
+        saludCorrecta: 0,
+        segundoOpciones: ["1.072 × 10⁶", "1.072 × 10¹²", "1.072 × 10⁻⁶", "1.72 × 10⁶"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Helicobacter pylori es un microorganismo patógeno, por lo que corresponde a un agente biológico. Matemáticas: 6.432 ÷ 6 = 1.072; exponentes: 9 − 3 = 6 → 1.072 × 10⁶."
+      },
+      {
+        code: "CEP017",
+        secondArea: "Español",
+        enunciado: LEGEND + "El profesor explicó que un polímero formado por base nitrogenada, carbohidrato y grupo fosfato se llama _______, y señaló que el manual de biología usado en clase ya es viejo. ¿Qué término biológico corresponde y cuál es el antónimo contextual de 'viejo'?",
+        saludOpciones: ["nucleótido", "codón mensajero", "aminoácido esencial", "polipéptido lineal"],
+        saludCorrecta: 0,
+        segundoOpciones: ["actual", "inédito", "bisoño", "remoto"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El nucleótido se integra por una base nitrogenada, un carbohidrato y un grupo fosfato. Español: En el contexto de un libro desactualizado, el antónimo directo de 'viejo' es 'actual'."
+      },
+      {
+        code: "CEP018",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Durante la mitosis, el organelo que organiza los microtúbulos permite repartir el material celular; si un modelo didáctico utiliza 350 piezas para representar este proceso, ¿qué organelo cumple esa función y cuáles son los factores primos del número 350?",
+        saludOpciones: ["Centriolo", "Mitocondria celular", "Núcleo interfásico", "Retículo liso"],
+        saludCorrecta: 0,
+        segundoOpciones: ["2, 5, 7", "2, 3, 7", "5, 7, 13", "2, 5, 11"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El centriolo organiza los microtúbulos durante la división celular. Matemáticas: 350 = 2 × 5² × 7, por lo que sus factores primos son 2, 5 y 7."
+      },
+      {
+        code: "CEP019",
+        secondArea: "Español",
+        enunciado: LEGEND + "Nunca duden de aquel _______ venas carecen de pulso resistente, pues estos vasos sanguíneos llevan sangre de los tejidos al corazón. ¿Qué característica propia tienen las venas y qué relativo posesivo concuerda correctamente con 'venas'?",
+        saludOpciones: ["Baja saturación de oxígeno", "Pulso elevado por resistencia", "Paredes capilares de intercambio", "Transporte exclusivo arterial"],
+        saludCorrecta: 0,
+        segundoOpciones: ["cuyas", "cuyos", "cuya", "quienes"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Las venas generalmente transportan desechos y CO₂ hacia el corazón, por lo que contienen sangre con baja saturación de oxígeno. Español: El posesivo 'cuyas' concuerda en femenino plural con el sustantivo siguiente ('venas')."
+      },
+      {
+        code: "CEP020",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Al estudiar el bloqueo de la histamina para reducir el dolor, un estudiante analiza el mecanismo de acción de un fármaco y luego revisa una expresión aritmética de dosificación. ¿Qué rama estudia ese efecto farmacológico y qué expresión usa correctamente los símbolos de agrupación?",
+        saludOpciones: ["Farmacodinamia", "Farmacocinética renal", "Toxicología ambiental", "Posología estadística"],
+        saludCorrecta: 0,
+        segundoOpciones: ["3 − {7[4(5 − 9) − 3(−5)]}", "3 − (7 + [4(5 − 9) − 3(−5)])", "3 − {7 + [4(5 − 9) − 3(−5)}", "3 − [7{4(5 − 9) − 3(−5)}]"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La farmacodinamia estudia los efectos y mecanismos de acción de los medicamentos, como el bloqueo de la histamina. Matemáticas: El orden jerárquico correcto de agrupación es paréntesis interiores ( ), corchetes intermedios [ ] y llaves exteriores { }."
+      },
+      {
+        code: "CEP021",
+        secondArea: "Español",
+        enunciado: LEGEND + "En el ciclo de Krebs se añade agua al fumarato para producir _______; en la nota biográfica del bioquímico Hans Krebs se lee: Hans Krebs _______ estudió el metabolismo celular. ¿Cuál es el producto bioquímico y cómo se emplean correctamente los paréntesis?",
+        saludOpciones: ["malato", "oxalacetato cítrico", "succinil-CoA mitocondrial", "citrato sintasa"],
+        saludCorrecta: 0,
+        segundoOpciones: ["(1900-1981)", "(1900)-(1981)", "(Hans Krebs 1900-1981)", "1900-(1981)"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: En el ciclo de Krebs, la hidratación del fumarato genera malato. Español: Los paréntesis encierran de forma continua el dato intercalado de fechas: (1900-1981)."
+      },
+      {
+        code: "CEP022",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Los glúcidos proveen energía rápida al organismo mediante la síntesis de ATP. Si un ejercicio de control metabólico plantea evaluar la expresión 48 ÷ 6 + 4 − 3 × 5 + 2 × 3² ÷ 3 − 5, ¿qué molécula caracteriza la función energética principal y cuál es el resultado de la operación?",
+        saludOpciones: ["Glúcidos", "Lípidos estructurales", "Enzimas reguladoras", "Ácidos nucleicos"],
+        saludCorrecta: 0,
+        segundoOpciones: ["−2", "2", "10", "−8"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los glúcidos (carbohidratos) son la principal fuente de energía del organismo para generar ATP. Matemáticas: 3² = 9; 48÷6 = 8; −3×5 = −15; 2×9÷3 = 6; finalmente 8 + 4 − 15 + 6 − 5 = −2."
+      },
+      {
+        code: "CEP023",
+        secondArea: "Español",
+        enunciado: LEGEND + "Relaciona cada concepto con su descripción:\nA. Hipodermis | B. Plano coronal | C. Tarso respecto a región femoral\nI. Posición distal.\nII. Divide al órgano en anterior y posterior.\nIII. Aislante térmico y almacén de energía.\nAdemás, elige la oración puntuada correctamente.",
+        saludOpciones: ["A-III, B-II, C-I", "A-II, B-III, C-I", "A-III, B-I, C-II", "A-I, B-II, C-III"],
+        saludCorrecta: 0,
+        segundoOpciones: ["¿Qué síntoma presenta? ¿Cuándo inició? ¿Toma fármacos?", "¿Qué síntoma presenta?. ¿Cuándo inició?. ¿Toma fármacos?.", "¿Qué síntoma presenta?, ¿Cuándo inició?, ¿Toma fármacos?", "¿Qué síntoma presenta? ¿cuándo inició? ¿toma fármacos?"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La hipodermis aísla térmicamente (A-III), el plano coronal divide en anterior y posterior (B-II) y el tarso es distal al fémur (C-I). Español: Tras un signo de cierre de interrogación que termina enunciado no se escribe punto y la siguiente oración inicia con mayúscula."
+      },
+      {
+        code: "CEP024",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "El sistema nervioso controla el funcionamiento de los órganos mediante estímulos. Al modelar una señal bioeléctrica aparece la potencia fraccionaria 7^(4/3). ¿Qué función corresponde al sistema nervioso y cómo se lee correctamente esa expresión matemática?",
+        saludOpciones: ["Controlar órganos mediante estímulos", "Activar órganos solo con hormonas", "Proveer sostén óseo articular", "Producir bilis en el duodeno"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Raíz cúbica de siete elevado a la cuarta potencia", "Raíz cuarta de siete elevado al cubo", "Tercera parte de siete elevado a la cuarta", "Cuarta parte de siete elevado al cubo"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El sistema nervioso interpreta información y emite estímulos para controlar los órganos. Matemáticas: En 7^(4/3), el numerador (4) es el exponente y el denominador (3) es el índice de la raíz."
+      },
+      {
+        code: "CEP025",
+        secondArea: "Español",
+        enunciado: LEGEND + "Los pacientes, independientemente de su edad, deben acudir a revisión del sistema _______ donde se realiza el intercambio de gases en el alvéolo. ¿Qué tipo de epitelio permite esa difusión adecuada y por qué es correcta la puntuación del enunciado?",
+        saludOpciones: ["Epitelio simple", "Epitelio estratificado queratinizado", "Tejido adiposo subcutáneo", "Cartílago hialino rígido"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Aísla un inciso parentético entre sujeto y verbo", "Separa siempre al sujeto del predicado", "Reemplaza al punto y coma obligatorio", "Introduce una enumeración de síntomas"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los alvéolos poseen epitelio simple, lo que facilita la difusión gaseosa. Español: Solo se admiten comas entre sujeto y verbo cuando encierran un inciso aclaratorio ('independientemente de su edad')."
+      },
+      {
+        code: "CEP026",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "El tejido linfoide incluye al timo, ganglios y bazo. Un hospital asigna $21,000 a tres áreas de forma proporcional a sus microscopios: Hematología (4), Inmunología (7) y Patología (3). ¿Qué estructura pertenece al sistema linfático y cuánto presupuesto recibe Inmunología?",
+        saludOpciones: ["Bazo", "Hipófisis anterior", "Glándula suprarrenal", "Páncreas exócrino"],
+        saludCorrecta: 0,
+        segundoOpciones: ["$10,500", "$6,000", "$7,000", "$12,000"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El bazo es una estructura del sistema linfático que filtra sangre y produce linfocitos. Matemáticas: Total de microscopios = 4 + 7 + 3 = 14; por microscopio = 21,000 ÷ 14 = $1,500; Inmunología = 7 × 1,500 = $10,500."
+      },
+      {
+        code: "CEP027",
+        secondArea: "Español",
+        enunciado: LEGEND + "_______ conocer el funcionamiento de la membrana celular, cuyos _______ regulan la fluidez de sustancias hidrófobas mediante ácidos grasos. ¿Qué biomoléculas cumplen esa función y cuál palabra con 'h' completa correctamente el inicio de la oración?",
+        saludOpciones: ["Lípidos", "Glucoproteínas polares", "Proteínas integrales", "Nucleótidos libres"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Anhelo", "Anelo", "Hanhelo", "Horfanato"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los lípidos de membrana están formados por ácidos grasos y regulan la fluidez de sustancias hidrófobas. Español: 'Anhelo' conserva la 'h' etimológica de 'anhelare'."
+      },
+      {
+        code: "CEP028",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un frasco de cápsulas de retinol (vitamina A) tiene 20 % de descuento y cuesta $360 en la farmacia. ¿Qué función cumple esta vitamina en el organismo y cuál era el precio original del frasco antes del descuento?",
+        saludOpciones: ["Mantener la visión en luz reducida", "Coagular el plasma en heridas abiertas", "Regular el calcio en tejido óseo", "Transportar oxígeno en los eritrocitos"],
+        saludCorrecta: 0,
+        segundoOpciones: ["$450", "$432", "$420", "$480"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El retinol mantiene la visión en condiciones de luz reducida. Matemáticas: $360 equivale al 80 % (100 % − 20 %); precio original = 360 ÷ 0.80 = $450."
+      },
+      {
+        code: "CEP029",
+        secondArea: "Español",
+        enunciado: LEGEND + "El estudio y la práctica de la anatomía son _______ para distinguir la cavidad cardiaca que recibe y acumula sangre antes de bombearla. ¿Qué estructura cardiaca describe el texto y qué adjetivo pospuesto establece concordancia correcta?",
+        saludOpciones: ["Cavidad", "Arteria coronaria", "Válvula aórtica", "Pericardio fibroso"],
+        saludCorrecta: 0,
+        segundoOpciones: ["necesarios", "necesarias", "necesaria", "necesario"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La cavidad cardiaca recibe y acumula la sangre para su eyección posterior. Español: Un adjetivo pospuesto a sustantivos coordinados de distinto género ('estudio' y 'práctica') va en masculino plural ('necesarios')."
+      },
+      {
+        code: "CEP030",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una jornada de prevención secundaria, 10 técnicos procesan un lote de pruebas de laboratorio en 5 horas. Si 2 técnicos deben ausentarse, ¿a qué nivel de prevención corresponden estas pruebas para diagnóstico temprano y cuántas horas se incrementa el tiempo de procesamiento?",
+        saludOpciones: ["Secundaria", "Primaria comunitaria", "Terciaria de secuelas", "Prepatogénica ambiental"],
+        saludCorrecta: 0,
+        segundoOpciones: ["1.25 horas", "6.25 horas", "4.00 horas", "2.50 horas"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La realización de pruebas de laboratorio busca el diagnóstico temprano y pertenece a la prevención secundaria. Matemáticas: Variación inversa: (10 × 5) ÷ 8 = 6.25 h; incremento = 6.25 − 5 = 1.25 horas."
+      },
+      {
+        code: "CEP031",
+        secondArea: "Español",
+        enunciado: LEGEND + "La maestra _______ explicó a Juan que el linfocito estimula la respuesta inmune humoral y _______ invitó a revisar las laminillas. ¿Qué tipo de respuesta inmunológica produce el linfocito y qué pronombres anafóricos completan adecuadamente la oración?",
+        saludOpciones: ["Humoral", "Mecánica cutánea", "Digestiva enzimática", "Refleja espinal"],
+        saludCorrecta: 0,
+        segundoOpciones: ["le - lo", "lo - le", "le - la", "la - le"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El linfocito produce la respuesta inmunológica de tipo humoral. Español: 'le' sustituye a Juan como complemento indirecto ('explicó a Juan') y 'lo' como complemento directo ('invitó a Juan')."
+      },
+      {
+        code: "CEP032",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Una clínica solicita un préstamo de $40,000 a 4 años para mejorar el drenaje y agua potable en un asentamiento, pagando $52,000 al término del plazo. ¿A qué factor de la tríada ecológica corresponde el entorno sin agua ni drenaje y cuál fue la tasa de interés simple anual?",
+        saludOpciones: ["Medio ambiente", "Huésped susceptible", "Agente causal biológico", "Reservorio animal"],
+        saludCorrecta: 0,
+        segundoOpciones: ["7.5 %", "30 %", "12 %", "6.5 %"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Las carencias de agua, drenaje y vigilancia médica forman parte del medio ambiente en la tríada ecológica. Matemáticas: Interés = 52,000 − 40,000 = $12,000; 12,000 ÷ 40,000 = 30 % en 4 años → 30 % ÷ 4 = 7.5 % anual."
+      },
+      {
+        code: "CEP033",
+        secondArea: "Español",
+        enunciado: LEGEND + "El médico pidió que va___amos ___endo al laboratorio donde ___ace el cultivo de hongos en forma de levadura. ¿Cuál es una morfología característica de algunos hongos y qué secuencia de grafías completa el texto?",
+        saludOpciones: ["Levadura", "Helminto segmentado", "Trofozoíto flagelado", "Capsómero viral"],
+        saludCorrecta: 0,
+        segundoOpciones: ["y - y - y", "ll - y - ll", "y - ll - y", "ll - ll - y"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Presentarse en forma de levadura es una característica morfológica de los hongos. Español: 'vayamos' y 'yendo' se escriben con 'y' por carecer del fonema en su infinitivo ('ir'), y 'yace' conserva la 'y' de 'yacer'."
+      },
+      {
+        code: "CEP034",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una clínica de 15 enfermeros (3 son pasantes que no hacen guardias nocturnas), un enfermero activo cubre cada noche de las 21:00 a las 06:00 horas para vigilar a pacientes con cefalalgia persistente. ¿Qué significa el término 'cefalalgia' y cuántas horas de guardia hace cada enfermero activo en 240 días?",
+        saludOpciones: ["Dolor de cabeza", "Dolor en la región cervical", "Inflamación del nervio ciático", "Falta de aire al respirar"],
+        saludCorrecta: 0,
+        segundoOpciones: ["180 horas", "144 horas", "216 horas", "270 horas"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Cefalalgia (o cefalea) es el término técnico para el dolor de cabeza. Matemáticas: Horas por noche = 6 + (24 − 21) = 9 h; enfermeros activos = 15 − 3 = 12; total por enfermero = (240 × 9) ÷ 12 = 180 horas."
+      },
+      {
+        code: "CEP035",
+        secondArea: "Español",
+        enunciado: LEGEND + "Tras despedirme de mi asesora, _______ el enfoque del ensayo sobre el sistema nervioso periférico, el cual incluye a las fibras nerviosas. ¿Cuál elemento pertenece al sistema nervioso periférico y qué verbo lleva la tilde correctamente colocada en su diptongo?",
+        saludOpciones: ["Fibra nerviosa", "Encéfalo craneal", "Médula espinal dorsal", "Bulbo raquídeo central"],
+        saludCorrecta: 0,
+        segundoOpciones: ["cambié", "cámbie", "naúticas", "Caúcaso"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Las fibras nerviosas forman parte del sistema nervioso periférico, mientras que encéfalo y médula pertenecen al central. Español: En diptongos de vocal cerrada átona + abierta tónica, la tilde recae sobre la vocal abierta ('cambié')."
+      },
+      {
+        code: "CEP036",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un estudiante camina 40 m hacia el área de biología celular para revisar la difusión simple, avanza luego 1/3 de esa distancia hacia la biblioteca y regresa 1/2 de lo recorrido en ese segundo tramo. ¿Qué caracteriza a la difusión simple y a cuántos metros (en fracción) quedó del punto de partida?",
+        saludOpciones: ["Paso sin gasto energético a favor del gradiente", "Transporte activo con consumo constante de ATP", "Paso exclusivo de proteínas de gran tamaño", "Movimiento en contra del gradiente osmótico"],
+        saludCorrecta: 0,
+        segundoOpciones: ["140/3 m", "100/3 m", "160/3 m", "130/3 m"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La difusión simple moviliza moléculas pequeñas de mayor a menor concentración sin gasto energético. Matemáticas: 40 + 40/3 − (1/2)(40/3) = 40 + 40/3 − 20/3 = 40 + 20/3 = 140/3 m."
+      },
+      {
+        code: "CEP037",
+        secondArea: "Español",
+        enunciado: LEGEND + "El archipiélago de estudios sobre el aparato reproductor femenino _______ datos clave sobre el órgano donde maduran los ovocitos. ¿En qué órgano maduran las células germinales femeninas y qué conjugación respeta la concordancia del sustantivo colectivo?",
+        saludOpciones: ["Ovario", "Útero muscular", "Tuba uterina distal", "Cérvix vaginal"],
+        saludCorrecta: 0,
+        segundoOpciones: ["contiene", "contienen", "fueron conteniendo", "estuvieron mostrando"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: En el ovario maduran las células germinales femeninas (ovocitos). Español: Un sustantivo colectivo en singular ('archipiélago') rige el verbo en singular ('contiene')."
+      },
+      {
+        code: "CEP038",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En el almacén de nutrición había 500 g de un suplemento lipídico compuesto por carbono, hidrógeno y menor proporción de oxígeno. Se retiraron 4 porciones de 32.5 g, luego 5 porciones de 18.4 g y se compraron 2 envases de 75.25 g. ¿Qué tipo de enlaces asocian a los lípidos y cuántos gramos quedaron?",
+        saludOpciones: ["Enlaces no covalentes", "Enlaces peptídicos triples", "Puentes disulfuro rígidos", "Enlaces fosfodiéster"],
+        saludCorrecta: 0,
+        segundoOpciones: ["428.50 g", "378.50 g", "448.25 g", "412.50 g"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los lípidos son moléculas orgánicas asociadas por enlaces no covalentes (C, H y menor proporción de O). Matemáticas: 500 − (4×32.5) − (5×18.4) + (2×75.25) = 500 − 130 − 92 + 150.5 = 428.50 g."
+      },
+      {
+        code: "CEP039",
+        secondArea: "Español",
+        enunciado: LEGEND + "Las _______ atenciones y cuidados durante el confinamiento mantienen al individuo en el periodo _______ de la historia natural de la enfermedad al evitar contacto con el agente. ¿Qué periodo es y qué adjetivo antepuesto concuerda correctamente?",
+        saludOpciones: ["prepatogénico", "patogénico clínico", "subclínico avanzado", "resolutivo final"],
+        saludCorrecta: 0,
+        segundoOpciones: ["necesarias", "necesarios", "necesario", "necesaria"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El confinamiento sin contacto con el agente corresponde al periodo prepatogénico. Español: El adjetivo antepuesto a varios sustantivos coordinados concuerda con el más próximo ('necesarias atenciones')."
+      },
+      {
+        code: "CEP040",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un monitor de signos vitales requiere 24 V para operar; se sabe que 2 baterías de 3 V en serie brindan 6 V. Mientras tanto, el profesor recuerda la diferencia entre aparatos y sistemas. ¿Qué caracteriza a los aparatos del cuerpo humano y cuántas baterías necesita el monitor?",
+        saludOpciones: ["Función común de sus componentes", "Origen histológico idéntico", "Estructura celular idéntica", "Ausencia de irrigación venosa"],
+        saludCorrecta: 0,
+        segundoOpciones: ["8 baterías", "4 baterías", "12 baterías", "6 baterías"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los aparatos se caracterizan porque sus órganos comparten una función común (aunque difieran en origen histológico). Matemáticas: Variación directa: (24 × 2) ÷ 6 = 8 baterías."
+      },
+      {
+        code: "CEP041",
+        secondArea: "Español",
+        enunciado: LEGEND + "El texto _______-lírico de divulgación fue publicado hace _______ años para explicar la historia natural de la enfermedad según la OPS. ¿Cómo define la OPS este concepto y qué opción acentúa correctamente las palabras compuestas?",
+        saludOpciones: ["Curso de la afección desde el inicio hasta su resolución", "Intervalo desde la infección hasta ser contagioso", "Interacción exclusiva entre clima y hospedero", "Fase final de secuelas irreversibles"],
+        saludCorrecta: 0,
+        segundoOpciones: ["épico / veintiséis", "epico / veintiseis", "épico / veintiseis", "epico / veintiséis"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La OPS define la historia natural de la enfermedad como el curso de la afección desde el inicio hasta su resolución. Español: Con guion, cada palabra conserva su tilde ('épico-lírico'); sin guion, se acentúa como palabra simple ('veintiséis', aguda terminada en s)."
+      },
+      {
+        code: "CEP042",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un paciente con hipertensión arterial ingiere 4,500 mg de sodio al día y su médico le indica disminuir ese consumo en 40 % para evitar retención de líquidos. ¿Qué medida preventiva específica se recomienda en hipertensión y cuántos mg de sodio consumirá tras el ajuste?",
+        saludOpciones: ["Disminución de la ingesta de sal", "Consumo de colaciones azucaradas", "Aumento de grasas saturadas", "Suplementos de cloruro sódico"],
+        saludCorrecta: 0,
+        segundoOpciones: ["2,700 mg", "1,800 mg", "3,100 mg", "2,400 mg"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Reducir la ingesta de sal (cloruro de sodio) evita la retención de líquidos y complicaciones de la hipertensión. Matemáticas: 4,500 × (1 − 0.40) = 4,500 × 0.60 = 2,700 mg."
+      },
+      {
+        code: "CEP043",
+        secondArea: "Español",
+        enunciado: LEGEND + "Con base en todas las evidencias epidemiológicas sobre el virus de la rabia, el comité concluyó que… el _______ es el eslabón donde el agente vive y se multiplica. ¿Cuál es ese eslabón y qué uso correcto tienen los puntos suspensivos en la oración?",
+        saludOpciones: ["reservorio", "mecanismo de salida", "vector inanimado", "síntoma prodrómico"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Dejan en suspenso el discurso", "Sustituyen a la palabra etcétera", "Cierran una pregunta retórica", "Equivalen a dos puntos obligatorios"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El reservorio es el ser humano o animal donde normalmente vive y se multiplica el agente causal (como el virus de la rabia). Español: Los puntos suspensivos se emplean correctamente para crear suspenso antes del desenlace."
+      },
+      {
+        code: "CEP044",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Para evitar la propagación de la rabia y otros virus que cambian su secuencia genética, tres brigadas sanitarias visitan una región cada 10, 12 y 15 días. ¿Qué característica permite a un virus como la influenza adaptarse y resistir defensas, y en cuántos días volverán a coincidir las tres brigadas?",
+        saludOpciones: ["Mutación", "Patogenicidad basal", "Inmunogenicidad pasiva", "Virulencia constante"],
+        saludCorrecta: 0,
+        segundoOpciones: ["60 días", "30 días", "120 días", "90 días"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La mutación es la alteración de la secuencia genética que permite a los microorganismos adaptarse y resistir defensas. Matemáticas: El mcm(10, 12, 15) = 60 días."
+      },
+      {
+        code: "CEP045",
+        secondArea: "Español",
+        enunciado: LEGEND + "Un estudiante redactó: 'Esa jornada comenzó a las 7:00 en la clínica. A las 10:00 revisamos las funciones del sistema tegumentario; a las 10:20 observamos una quemadura solar'. ¿Qué función pertenece al sistema tegumentario y a qué género textual corresponde ese fragmento?",
+        saludOpciones: ["Permitir la excreción de desechos", "Regular directamente la insulina", "Coordinar el equilibrio cerebeloso", "Producir bilis hepática"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Crónica", "Columna de opinión", "Prólogo literario", "Reseña cinematográfica"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El sistema tegumentario (piel y anexos) permite termorregulación, protección, balance hidroelectrolítico, vitamina D y excreción de desechos. Español: Un relato detallado en orden cronológico y autobiográfico corresponde a una crónica."
+      },
+      {
+        code: "CEP046",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En hematología se estudian los granulocitos (como los neutrófilos) que combaten bacterias liberando enzimas. Un laboratorio tiene 180 mL de colorante A y 126 mL de colorante B para envasar en frascos iguales de máxima capacidad. ¿Cuál es la función de los granulocitos y de cuántos mL será cada frasco?",
+        saludOpciones: ["Combaten bacterias liberando enzimas", "Producen anticuerpos humorales", "Transportan oxígeno hacia el bazo", "Secretan glucagón pancreático"],
+        saludCorrecta: 0,
+        segundoOpciones: ["18 mL", "9 mL", "36 mL", "24 mL"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los granulocitos (especialmente neutrófilos) combaten infecciones bacterianas mediante la liberación de enzimas. Matemáticas: MCD(180, 126) = 18 mL."
+      },
+      {
+        code: "CEP047",
+        secondArea: "Español",
+        enunciado: LEGEND + "Identifique el enunciado escrito correctamente con el fonema /k+s/ y seleccione el tipo de agente causal que provoca quemaduras solares tras 5 horas de exposición en la playa.",
+        saludOpciones: ["Físico", "Químico", "Mecánico", "Biológico"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Las excentricidades del clima agravan quemaduras", "Su lécsico médico mejoró en la práctica", "El éxsodo sanitario ocurrió tras la tormenta", "Los médicos ecsaminaron la lesión térmica"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La radiación solar y la temperatura corresponden a un agente causal físico. Español: El fonema /k+s/ ante consonante se representa con 'x' ('excentricidades', no 'lécsico' ni 'éxsodo')."
+      },
+      {
+        code: "CEP048",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En el sistema respiratorio, el intercambio gaseoso ocurre en los alvéolos. Si un modelo didáctico supone 3 × 10⁸ alvéolos y cada uno aporta 2.5 × 10⁻⁴ mm² de superficie útil en una sección reducida, ¿qué estructura realiza el intercambio y cuál es el área total resultante?",
+        saludOpciones: ["Alvéolo", "Bronquio primario", "Tráquea cartilaginosa", "Laringe superior"],
+        saludCorrecta: 0,
+        segundoOpciones: ["7.5 × 10⁴ mm²", "7.5 × 10¹² mm²", "5.5 × 10⁴ mm²", "7.5 × 10⁻⁴ mm²"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El alvéolo es la estructura respiratoria donde se realiza el intercambio de gases. Matemáticas: (3 × 2.5) × 10^(8 − 4) = 7.5 × 10⁴ mm²."
+      },
+      {
+        code: "CEP049",
+        secondArea: "Español",
+        enunciado: LEGEND + "Un trabajador con poco tiempo libre come apresuradamente en casa antes de ir a estudiar, lo que predispone a atragantamientos o quemaduras domésticas. Si un autor escribe: 'Considero necesario difundir la prevención de estos riesgos desde mi punto de vista', ¿qué tipo de accidente se describe y qué género periodístico emplea esa voz?",
+        saludOpciones: ["Hogar", "Escolar", "Laboral", "Vial carretero"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Columna de opinión", "Noticia informativa", "Ensayo impersonal", "Crónica deportiva"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Las rutinas apresuradas y descuidos dentro de casa predisponen a accidentes en el hogar. Español: El uso de primera persona ('Considero', 'desde mi punto de vista') para expresar una postura corresponde a una columna de opinión."
+      },
+      {
+        code: "CEP050",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un joven evita estrictamente carbohidratos y grasas por obsesión hacia alimentos 'saludables', reduciendo su consumo calórico en 25 % hasta quedar en 1,500 kcal diarias. ¿Qué trastorno alimentario propicia esta conducta y cuántas kcal consumía originalmente?",
+        saludOpciones: ["Ortorexia", "Vigorexia", "Bulimia nerviosa", "Pica nutricional"],
+        saludCorrecta: 0,
+        segundoOpciones: ["2,000 kcal", "1,875 kcal", "2,250 kcal", "1,950 kcal"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La ortorexia es la obsesión por consumir exclusivamente alimentos considerados saludables, con riesgo de desnutrición. Matemáticas: 1,500 equivale al 75 % → 1,500 ÷ 0.75 = 2,000 kcal."
+      },
+      {
+        code: "CEP051",
+        secondArea: "Español",
+        enunciado: LEGEND + "Espero que mi informe sobre la definición de salud de la OMS no se pierda entre la pila de tareas entregadas al profesor. ¿Qué establece la OMS sobre la salud y cuál es el sinónimo contextual de 'la pila'?",
+        saludOpciones: ["Bienestar físico, mental y social completo", "Ausencia exclusiva de padecimientos agudos", "Equilibrio ecológico y justicia comunitaria", "Capacidad física libre de infecciones"],
+        saludCorrecta: 0,
+        segundoOpciones: ["el montón", "la batería", "la fuente", "el estanque"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La OMS define salud como el estado de completo bienestar físico, mental y social, y no solamente la ausencia de afecciones. Español: En el contexto de tareas apiladas sin orden, el sinónimo adecuado de 'pila' es 'el montón'."
+      },
+      {
+        code: "CEP052",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Tras consumir un postre, una glándula mixta regula los niveles de glucosa en sangre. Para verificar un cálculo de laboratorio se evalúa: 36 ÷ 4 + 2 × 5 − 3² + (12 − 8) × 2. ¿Qué glándula regula los glúcidos en sangre y cuál es el resultado de la expresión?",
+        saludOpciones: ["Páncreas", "Hipófisis", "Timo", "Tiroides"],
+        saludCorrecta: 0,
+        segundoOpciones: ["18", "14", "26", "10"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El páncreas (en su porción endócrina) controla los niveles de glucosa en sangre. Matemáticas: 36÷4 = 9; 2×5 = 10; 3² = 9; (12−8)×2 = 8 → 9 + 10 − 9 + 8 = 18."
+      },
+      {
+        code: "CEP053",
+        secondArea: "Español",
+        enunciado: LEGEND + "Relaciona los términos de salud:\nA. Granulocito | B. Mastocito | C. Linfocito\nI. Libera histamina en alergias.\nII. Estimula respuesta humoral.\nIII. Combate bacterias con enzimas.\nAdemás, ¿qué característica distingue a un ensayo académico adecuado para una revista universitaria?",
+        saludOpciones: ["A-III, B-I, C-II", "A-I, B-III, C-II", "A-III, B-II, C-I", "A-II, B-I, C-III"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Registro formal y verbos en forma impersonal", "Uso constante de primera persona coloquial", "Expresiones informales y anécdotas personales", "Chistes y preguntas directas al lector"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Granulocito combate bacterias (A-III), mastocito libera histamina (B-I) y linfocito produce respuesta humoral (C-II). Español: Un ensayo académico utiliza registro formal y redacción impersonal."
+      },
+      {
+        code: "CEP054",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En una clínica de rehabilitación para pacientes con alteraciones en el órgano responsable de los movimientos coordinados, 6 fisioterapeutas atienden un grupo en 4 horas. Si se integran 2 fisioterapeutas más al mismo ritmo, ¿qué órgano coordina el movimiento y cuántas horas tardarán?",
+        saludOpciones: ["Cerebelo", "Bulbo raquídeo", "Médula espinal", "Hipotálamo"],
+        saludCorrecta: 0,
+        segundoOpciones: ["3 horas", "5.3 horas", "2.5 horas", "3.5 horas"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: El cerebelo es el órgano del sistema nervioso encargado de los movimientos coordinados. Matemáticas: Proporción inversa: (6 × 4) ÷ 8 = 24 ÷ 8 = 3 horas."
+      },
+      {
+        code: "CEP055",
+        secondArea: "Español",
+        enunciado: LEGEND + "La Secretaría de Salud informó mediante un texto de registro formal sobre un brote de fiebre tifoidea causado por Salmonella typhi. ¿Qué medida preventiva evita la propagación entre los familiares y qué tipo de texto periodístico exige ese registro objetivo y formal?",
+        saludOpciones: ["Refrigerar alimentos y desinfectar espacios comunes", "Usar únicamente cubrebocas en habitaciones cerradas", "Dejar los alimentos sin tapar para ventilarlos", "Evitar el lavado de manos antes de cocinar"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Noticia", "Carta coloquial", "Diario íntimo", "Anuncio humorístico"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Para Salmonella typhi (transmisión fecal-oral/alimentos), refrigerar alimentos y desinfectar espacios comunes evita el contagio. Español: La noticia requiere un registro formal, claro y objetivo."
+      },
+      {
+        code: "CEP056",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Un cultivo de Salmonella typhi inicia con 5 bacterias y su cantidad se triplica cada hora en condiciones ideales. Al mismo tiempo, se recuerda que los elementos de la tríada ecológica son tres. ¿Cuál opción corresponde a un elemento de la tríada ecológica y cuántas bacterias habrá tras 4 horas?",
+        saludOpciones: ["Agente", "Secuela", "Diagnóstico", "Convalecencia"],
+        saludCorrecta: 0,
+        segundoOpciones: ["405 bacterias", "135 bacterias", "60 bacterias", "245 bacterias"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: Los tres elementos de la tríada ecológica son agente, hospedero y medio ambiente. Matemáticas: 5 × 3⁴ = 5 × 81 = 405 bacterias."
+      },
+      {
+        code: "CEP057",
+        secondArea: "Español",
+        enunciado: LEGEND + "Un estudiante redacta una reseña sobre un documental del aparato reproductor femenino, describiendo con objetividad el órgano donde ocurre la fecundación del óvulo por el espermatozoide. ¿Cuál es ese órgano y qué rasgo caracteriza a una reseña adecuada?",
+        saludOpciones: ["Tuba uterina", "Vagina", "Cuerpo uterino", "Ovario externo"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Descripción clara y valoración con argumentos", "Relato de chistes y burlas sin análisis", "Solo fechas biográficas entre paréntesis", "Instrucciones médicas sin valoración"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La fecundación del óvulo por el espermatozoide se lleva a cabo en la tuba uterina. Español: Una reseña informa brevemente los aspectos relevantes e incluye una valoración argumentada y objetiva."
+      },
+      {
+        code: "CEP058",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "Tres consultorios ginecológicos comparten un gasto de $18,000 de forma proporcional al número de pacientes atendidas: Consultorio A (20), Consultorio B (30) y Consultorio C (40). Además, en consulta se distingue entre signos y síntomas. ¿Cuál de las opciones es un signo clínico observable y cuánto debe pagar el Consultorio B?",
+        saludOpciones: ["Cianosis", "Disnea referida", "Cefalalgia subjetiva", "Náusea matutina"],
+        saludCorrecta: 0,
+        segundoOpciones: ["$6,000", "$4,000", "$8,000", "$5,400"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La cianosis es un signo clínico observable y medible, a diferencia de los síntomas referidos por el paciente. Matemáticas: Total = 20 + 30 + 40 = 90 pacientes; costo por paciente = 18,000 ÷ 90 = $200; Consultorio B = 30 × 200 = $6,000."
+      },
+      {
+        code: "CEP059",
+        secondArea: "Español",
+        enunciado: LEGEND + "Un editor prepara el prólogo de un libro sobre bioquímica clínica donde se explica el proceso creativo del autor al redactar los capítulos sobre reacciones catabólicas. ¿Cuál es un ejemplo de reacción catabólica y qué contenido corresponde al prólogo de una obra?",
+        saludOpciones: ["Respiración celular", "Glucogénesis hepática", "Ciclo de Calvin", "Síntesis proteica"],
+        saludCorrecta: 0,
+        segundoOpciones: ["Aspectos temáticos y proceso creativo de la obra", "Publicidad comercial con precio de librerías", "Lista de compras de reactivos de laboratorio", "Resumen exclusivo de noticias del periódico"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La respiración celular fragmenta moléculas grandes (glucosa) para liberar energía y sintetizar ATP (catabolismo). Español: El prólogo presenta aspectos temáticos de la obra y detalles de su proceso creativo."
+      },
+      {
+        code: "CEP060",
+        secondArea: "Matemáticas",
+        enunciado: LEGEND + "En un estudio genético de 5,000 varones sobre enfermedades ligadas al cromosoma X, el 12 % acude a tamizaje especializado y, de ese grupo, el 5 % presenta la alteración analizada. ¿Qué enfermedad del temario tiene ese origen genético y qué porcentaje del total de varones representa el grupo con la alteración?",
+        saludOpciones: ["Hemofilia", "Ortorexia", "Fiebre tifoidea", "Hipertensión esencial"],
+        saludCorrecta: 0,
+        segundoOpciones: ["0.60 %", "6.00 %", "1.70 %", "0.06 %"],
+        segundoCorrecta: 0,
+        justificacion: "Salud: La hemofilia es una enfermedad hereditaria ligada al cromosoma X. Matemáticas: 12 % de 5,000 = 600 varones; 5 % de 600 = 30 varones; respecto al total: (30 ÷ 5,000) × 100 = 0.60 %."
+      }
+    ];
+
+    /* =========================================================================
+       ESTADO Y LÓGICA DEL ENTRENADOR
+       ========================================================================= */
+    const LETTERS_HEALTH = ["a", "b", "c", "d"];
+    const LETTERS_SECOND = ["e", "f", "g", "h"];
+
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let totalPointsEarned = 0;
+    let totalPointsPossible = 0;
+    let totalErrors = 0;
+
+    let selectedHealthIdx = null;
+    let selectedSecondIdx = null;
+    let isHealthLocked = false;
+    let isCurrentGraded = false;
+
+    let resultsLog = [];
+
+    // DOM
+    const elStatCurrent = document.getElementById("stat-current");
+    const elStatTotal = document.getElementById("stat-total");
+    const elStatPoints = document.getElementById("stat-points");
+    const elStatWrong = document.getElementById("stat-wrong");
+    const elStatAccuracy = document.getElementById("stat-accuracy");
+    const elProgressFill = document.getElementById("progress-fill");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQuestionCode = document.getElementById("question-code");
+    const elQuestionAreaBadge = document.getElementById("question-area-badge");
+    const elQuestionValueBadge = document.getElementById("question-value-badge");
+    const elQuestionText = document.getElementById("question-text");
+
+    const elToggleLockHealth = document.getElementById("toggle-lock-health");
+    const elBlockHealthWrapper = document.getElementById("block-health-wrapper");
+    const elHealthStatusTag = document.getElementById("health-status-tag");
+    const elSecondBlockTitle = document.getElementById("second-block-title");
+
+    const elOptionsHealth = document.getElementById("options-health");
+    const elOptionsSecond = document.getElementById("options-second");
+
+    const elExplanationBox = document.getElementById("explanation-box");
+    const elFeedbackPill = document.getElementById("feedback-pill");
+    const elExplanationText = document.getElementById("explanation-text");
+
+    const btnCheck = document.getElementById("btn-check");
+    const btnNext = document.getElementById("btn-next");
+    const btnNextLabel = document.getElementById("btn-next-label");
+    const btnFinish = document.getElementById("btn-finish");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnThemeToggle = document.getElementById("btn-theme-toggle");
+
+    const elSumAnswered = document.getElementById("sum-answered");
+    const elSumCorrect = document.getElementById("sum-correct");
+    const elSumWrong = document.getElementById("sum-wrong");
+    const elSumAccuracy = document.getElementById("sum-accuracy");
+    const elSummaryMessage = document.getElementById("summary-message");
+    const elSummaryTableBody = document.getElementById("summary-table-body");
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startNewSession() {
+      sessionQuestions = fisherYatesShuffle(BANK).map((q) => {
+        const healthOpts = fisherYatesShuffle(
+          q.saludOpciones.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.saludCorrecta
+          }))
+        );
+        const secondOpts = fisherYatesShuffle(
+          q.segundoOpciones.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.segundoCorrecta
+          }))
+        );
+        return {
+          code: q.code,
+          secondArea: q.secondArea,
+          enunciado: q.enunciado,
+          healthOpts,
+          secondOpts,
+          justificacion: q.justificacion
+        };
+      });
+
+      currentIndex = 0;
+      totalPointsEarned = 0;
+      totalPointsPossible = 0;
+      totalErrors = 0;
+      resultsLog = [];
+
+      elStatTotal.textContent = sessionQuestions.length;
+      elSummaryView.classList.add("hidden");
+      elQuizView.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const total = sessionQuestions.length;
+      const accuracy = totalPointsPossible > 0
+        ? Math.round((totalPointsEarned / totalPointsPossible) * 100)
+        : 0;
+
+      elStatCurrent.textContent = Math.min(currentIndex + 1, total);
+      elStatPoints.textContent = `${totalPointsEarned} / ${totalPointsPossible}`;
+      elStatWrong.textContent = totalErrors;
+      elStatAccuracy.textContent = `${accuracy}%`;
+
+      const pct = ((currentIndex + (isCurrentGraded ? 1 : 0)) / total) * 100;
+      elProgressFill.style.width = `${Math.max(1.6, pct)}%`;
+    }
+
+    function updateCheckButtonState() {
+      if (isCurrentGraded) {
+        btnCheck.disabled = true;
+        return;
+      }
+      if (isHealthLocked) {
+        btnCheck.disabled = selectedSecondIdx === null;
+      } else {
+        btnCheck.disabled = selectedHealthIdx === null || selectedSecondIdx === null;
+      }
+    }
+
+    function applyHealthLockVisuals() {
+      if (isHealthLocked) {
+        elBlockHealthWrapper.classList.add("block-locked");
+        elHealthStatusTag.textContent = "Bloqueado";
+        elHealthStatusTag.className = "text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-300";
+        elQuestionValueBadge.textContent = "Valor: 1 punto (Salud bloqueado)";
+        selectedHealthIdx = null;
+        clearBlockSelectionStyles(elOptionsHealth);
+      } else {
+        elBlockHealthWrapper.classList.remove("block-locked");
+        elHealthStatusTag.textContent = "1 punto";
+        elHealthStatusTag.className = "text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#0062e6]/15 text-[#0062e6] dark:text-[#00d4ff]";
+        elQuestionValueBadge.textContent = "Valor: 2 puntos (1 por bloque)";
+      }
+      updateCheckButtonState();
+    }
+
+    function clearBlockSelectionStyles(container) {
+      container.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.classList.remove(
+          "border-[#0062e6]",
+          "dark:border-[#00d4ff]",
+          "bg-blue-100/80",
+          "dark:bg-[#123a7d]",
+          "ring-2",
+          "ring-[#00d4ff]"
+        );
+      });
+    }
+
+    function renderOptionButtons(container, options, letters, blockType) {
+      container.innerHTML = "";
+      options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = idx;
+        btn.className =
+          "opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-white/95 dark:bg-[#0b2654]/90 hover:border-[#0062e6] dark:hover:border-[#00d4ff] hover:bg-blue-50/80 dark:hover:bg-[#103575] transition-all flex items-center gap-3 focus:outline-none";
+
+        btn.innerHTML = `
+          <span class="opt-letter flex-shrink-0 w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#071d42] border border-slate-200 dark:border-cyan-400/30 flex items-center justify-center font-bold text-sm text-[#0062e6] dark:text-[#00d4ff]">
+            ${letters[idx]})
+          </span>
+          <span class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">
+            ${opt.text}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (isCurrentGraded) return;
+          if (blockType === "health" && isHealthLocked) return;
+
+          clearBlockSelectionStyles(container);
+          btn.classList.add(
+            "border-[#0062e6]",
+            "dark:border-[#00d4ff]",
+            "bg-blue-100/80",
+            "dark:bg-[#123a7d]",
+            "ring-2",
+            "ring-[#00d4ff]"
+          );
+
+          if (blockType === "health") {
+            selectedHealthIdx = idx;
+          } else {
+            selectedSecondIdx = idx;
+          }
+          updateCheckButtonState();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      selectedHealthIdx = null;
+      selectedSecondIdx = null;
+      isHealthLocked = false;
+      isCurrentGraded = false;
+
+      elToggleLockHealth.checked = false;
+      elToggleLockHealth.disabled = false;
+
+      elQuestionCode.textContent = q.code;
+      elQuestionAreaBadge.textContent = `Salud + ${q.secondArea}`;
+      elSecondBlockTitle.textContent = `Bloque 2 (e - h) · ${q.secondArea}`;
+      elQuestionText.textContent = q.enunciado;
+
+      elExplanationBox.classList.add("hidden");
+      btnNext.disabled = true;
+      btnNextLabel.textContent =
+        currentIndex === sessionQuestions.length - 1
+          ? "Ver tabla resumen final"
+          : "Siguiente problema";
+
+      renderOptionButtons(elOptionsHealth, q.healthOpts, LETTERS_HEALTH, "health");
+      renderOptionButtons(elOptionsSecond, q.secondOpts, LETTERS_SECOND, "second");
+
+      applyHealthLockVisuals();
+      updateStats();
+    }
+
+    function styleGradedBlock(container, options, selectedIdx) {
+      const buttons = container.querySelectorAll(".opt-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("ring-2", "ring-[#00d4ff]", "hover:border-[#0062e6]", "dark:hover:border-[#00d4ff]");
+        const badge = btn.querySelector(".opt-letter");
+        if (options[idx].isCorrect) {
+          btn.classList.add("border-emerald-500", "dark:border-emerald-400", "bg-emerald-50", "dark:bg-emerald-500/20");
+          badge.className = "opt-letter flex-shrink-0 w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+        } else if (idx === selectedIdx) {
+          btn.classList.add("border-rose-500", "dark:border-rose-400", "bg-rose-50", "dark:bg-rose-500/20");
+          badge.className = "opt-letter flex-shrink-0 w-8 h-8 rounded-lg bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+    }
+
+    function gradeCurrentQuestion() {
+      if (isCurrentGraded) return;
+      isCurrentGraded = true;
+      elToggleLockHealth.disabled = true;
+
+      const q = sessionQuestions[currentIndex];
+      const healthCorrectIdx = q.healthOpts.findIndex((o) => o.isCorrect);
+      const secondCorrectIdx = q.secondOpts.findIndex((o) => o.isCorrect);
+
+      let earned = 0;
+      let possible = isHealthLocked ? 1 : 2;
+      let healthOk = null;
+      let secondOk = q.secondOpts[selectedSecondIdx].isCorrect;
+
+      if (!isHealthLocked) {
+        healthOk = q.healthOpts[selectedHealthIdx].isCorrect;
+        if (healthOk) earned++;
+        else totalErrors++;
+        styleGradedBlock(elOptionsHealth, q.healthOpts, selectedHealthIdx);
+      } else {
+        elOptionsHealth.querySelectorAll(".opt-btn").forEach((b) => (b.disabled = true));
+      }
+
+      if (secondOk) earned++;
+      else totalErrors++;
+      styleGradedBlock(elOptionsSecond, q.secondOpts, selectedSecondIdx);
+
+      totalPointsEarned += earned;
+      totalPointsPossible += possible;
+
+      // Feedback pill
+      if (earned === possible) {
+        elFeedbackPill.textContent = `¡Excelente! (${earned}/${possible} pts)`;
+        elFeedbackPill.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40";
+      } else if (earned > 0) {
+        elFeedbackPill.textContent = `Parcial (${earned}/${possible} pts)`;
+        elFeedbackPill.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40";
+      } else {
+        elFeedbackPill.textContent = `Incorrecto (0/${possible} pts)`;
+        elFeedbackPill.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40";
+      }
+
+      elExplanationText.textContent = q.justificacion;
+      elExplanationBox.classList.remove("hidden");
+
+      // Guardar en historial para tabla final
+      resultsLog.push({
+        code: q.code,
+        secondArea: q.secondArea,
+        earned,
+        possible,
+        healthLocked: isHealthLocked,
+        healthOk,
+        healthSelectedLabel: isHealthLocked
+          ? "Bloqueado"
+          : `${LETTERS_HEALTH[selectedHealthIdx]}) ${q.healthOpts[selectedHealthIdx].text}`,
+        healthCorrectLabel: `${LETTERS_HEALTH[healthCorrectIdx]}) ${q.healthOpts[healthCorrectIdx].text}`,
+        secondOk,
+        secondSelectedLabel: `${LETTERS_SECOND[selectedSecondIdx]}) ${q.secondOpts[selectedSecondIdx].text}`,
+        secondCorrectLabel: `${LETTERS_SECOND[secondCorrectIdx]}) ${q.secondOpts[secondCorrectIdx].text}`
+      });
+
+      btnCheck.disabled = true;
+      btnNext.disabled = false;
+      updateStats();
+    }
+
+    function showSummary() {
+      const answeredCount = resultsLog.length;
+      const accuracy = totalPointsPossible > 0
+        ? Math.round((totalPointsEarned / totalPointsPossible) * 100)
+        : 0;
+
+      elSumAnswered.textContent = `${answeredCount} / ${sessionQuestions.length}`;
+      elSumCorrect.textContent = `${totalPointsEarned} / ${totalPointsPossible}`;
+      elSumWrong.textContent = totalErrors;
+      elSumAccuracy.textContent = `${accuracy}%`;
+
+      if (answeredCount === 0) {
+        elSummaryMessage.textContent = "Aún no calificaste ningún reactivo. Inicia un nuevo intento cuando gustes.";
+      } else if (accuracy >= 85) {
+        elSummaryMessage.textContent = "¡Dominio sobresaliente en ciencias de la salud, español y matemáticas!";
+      } else if (accuracy >= 65) {
+        elSummaryMessage.textContent = "¡Buen avance! Revisa en la tabla los códigos donde fallaste para reforzarlos.";
+      } else {
+        elSummaryMessage.textContent = "Buen punto de partida. Analiza las respuestas correctas en la tabla y vuelve a practicar.";
+      }
+
+      // Llenar tabla resumen
+      elSummaryTableBody.innerHTML = "";
+      if (resultsLog.length === 0) {
+        elSummaryTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-4 text-center text-slate-500 dark:text-slate-400">
+              No hay preguntas respondidas todavía.
+            </td>
+          </tr>
+        `;
+      } else {
+        resultsLog.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-blue-50/50 dark:hover:bg-[#103575]/40 transition-colors";
+
+          const healthBadge = row.healthLocked
+            ? `<span class="text-amber-600 dark:text-amber-300 font-semibold">Bloqueado</span>`
+            : `<span class="${row.healthOk ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"} font-semibold">${row.healthSelectedLabel}</span>`;
+
+          const secondBadge = `<span class="${row.secondOk ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"} font-semibold">${row.secondSelectedLabel}</span>`;
+
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-extrabold text-[#0062e6] dark:text-[#00d4ff] whitespace-nowrap">${row.code}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${row.secondArea}</td>
+            <td class="py-3 px-3 font-bold whitespace-nowrap">${row.earned}/${row.possible}</td>
+            <td class="py-3 px-3">${healthBadge}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-200">${row.healthCorrectLabel}</td>
+            <td class="py-3 px-3">${secondBadge}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-200">${row.secondCorrectLabel}</td>
+          `;
+          elSummaryTableBody.appendChild(tr);
+        });
+      }
+
+      elQuizView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Eventos del entrenador
+    elToggleLockHealth.addEventListener("change", () => {
+      if (isCurrentGraded) return;
+      isHealthLocked = elToggleLockHealth.checked;
+      applyHealthLockVisuals();
+    });
+
+    btnCheck.addEventListener("click", gradeCurrentQuestion);
+
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showSummary();
+      }
+    });
+
+    btnFinish.addEventListener("click", showSummary);
+    btnRestart.addEventListener("click", startNewSession);
+
+    btnThemeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    /* =========================================================================
+       CALCULADORA BÁSICA CON RAÍZ CUADRADA
+       ========================================================================= */
+    const calcDisplay = document.getElementById("calc-display");
+    const calcHistory = document.getElementById("calc-history");
+    let calcCurrent = "0";
+    let calcPrev = null;
+    let calcOp = null;
+    let calcResetNext = false;
+
+    function updateCalcUI() {
+      calcDisplay.textContent = calcCurrent;
+      if (calcPrev !== null && calcOp) {
+        const opSymbol = { "+": "+", "-": "−", "*": "×", "/": "÷" }[calcOp] || calcOp;
+        calcHistory.textContent = `${calcPrev} ${opSymbol}`;
+      } else {
+        calcHistory.textContent = "";
+      }
+    }
+
+    function formatCalcNumber(num) {
+      if (!isFinite(num) || isNaN(num)) return "Error";
+      return parseFloat(num.toFixed(8)).toString();
+    }
+
+    function computeCalc() {
+      if (calcPrev === null || !calcOp) return;
+      const a = parseFloat(calcPrev);
+      const b = parseFloat(calcCurrent);
+      let res = 0;
+      if (calcOp === "+") res = a + b;
+      else if (calcOp === "-") res = a - b;
+      else if (calcOp === "*") res = a * b;
+      else if (calcOp === "/") res = b === 0 ? NaN : a / b;
+
+      calcCurrent = formatCalcNumber(res);
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = true;
+    }
+
+    document.querySelectorAll(".calc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.calc;
+
+        if (val === "C") {
+          calcCurrent = "0";
+          calcPrev = null;
+          calcOp = null;
+          calcResetNext = false;
+          updateCalcUI();
+          return;
+        }
+
+        if (calcCurrent === "Error") {
+          calcCurrent = "0";
+        }
+
+        if (val === "DEL") {
+          if (calcResetNext) {
+            calcCurrent = "0";
+            calcResetNext = false;
+          } else {
+            calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : "0";
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (val === "SIGN") {
+          if (calcCurrent !== "0") {
+            calcCurrent = calcCurrent.startsWith("-") ? calcCurrent.slice(1) : "-" + calcCurrent;
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (val === "SQRT") {
+          const n = parseFloat(calcCurrent);
+          calcCurrent = n < 0 ? "Error" : formatCalcNumber(Math.sqrt(n));
+          calcResetNext = true;
+          updateCalcUI();
+          return;
+        }
+
+        if (["+", "-", "*", "/"].includes(val)) {
+          if (calcOp && !calcResetNext) {
+            computeCalc();
+          }
+          calcPrev = calcCurrent;
+          calcOp = val;
+          calcResetNext = true;
+          updateCalcUI();
+          return;
+        }
+
+        if (val === "=") {
+          computeCalc();
+          updateCalcUI();
+          return;
+        }
+
+        if (val === ".") {
+          if (calcResetNext) {
+            calcCurrent = "0.";
+            calcResetNext = false;
+          } else if (!calcCurrent.includes(".")) {
+            calcCurrent += ".";
+          }
+          updateCalcUI();
+          return;
+        }
+
+        // Dígitos 0-9
+        if (calcResetNext || calcCurrent === "0") {
+          calcCurrent = val;
+          calcResetNext = false;
+        } else {
+          calcCurrent += val;
+        }
+        updateCalcUI();
+      });
+    });
+
+    // Iniciar sesión al cargar
+    window.addEventListener("DOMContentLoaded", startNewSession);
+  </script>
+</body>
+</html>
